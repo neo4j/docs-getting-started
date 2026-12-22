@@ -9,9 +9,10 @@
 
 [.display.cards.selectable]
 
-== Explore the capabilities of Neo4j
+== Your first steps with Neo4j
 
-With a property graph database at its core, Neo4j offers an ecosystem of tools, applications, and libraries which aim to help you get started with the technology.
+Learn what Neo4j is and how to get started with it, whether you are using the cloud service Aura, running it locally, or using Docker or Neo4j Desktop.
+Getting to know the basics will help you make the most of Neo4j from the start.
 
 === About Neo4j and Aura
 
