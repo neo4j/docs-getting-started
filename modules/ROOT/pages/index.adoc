@@ -9,121 +9,83 @@
 
 [.display.cards.selectable]
 
-== Explore the capabilities of graph databases
+== Explore the capabilities of Neo4j
 
 With a property graph database at its core, Neo4j offers an ecosystem of tools, applications, and libraries which aim to help you get started with the technology.
 
-=== What is Neo4j
+=== About Neo4j and Aura
 
 [.icon]
 image:ROOT:icon-neo4j.svg[]
 
 [.description]
-Learn what a graph database is and how to use it in your projects.
+Learn what Neo4j is and how to use it in your projects, including Neo4j Aura, the fully managed cloud service.
 
 [.link]
-xref:whats-neo4j.adoc[]
+xref:about-neo4j-aura.adoc[]
 
-=== What is a graph database
+=== Basic concepts
 
 [.icon]
 image:ROOT:icon-graph.svg[]
 
 [.description]
-Learn the principles of a graph database.
+Learn the principles of a graph database and the basic concepts you need to understand to work with Neo4j.
 
 [.link]
-xref:graph-database.adoc[]
+xref:basic-concepts.adoc[]
 
-=== What is Cypher
+=== Get started with Neo4j in Aura
 
 [.icon]
-image:ROOT:icon-developer.svg[]
+image:ROOT:icon-neo4j.svg[]
 
 [.description]
-Learn Cypher, Neo4j's graph query language, and start thinking about graphs and patterns.
+Learn how to get started with Neo4j in Aura and connecting to your first database.
 
 [.link]
-xref:cypher/index.adoc[]
+xref:quick-start-aura.adoc[]
 
-[.display.cards.selectable]
-
-== Work with data
-
-=== Model your data to Neo4j
-
+=== Get started with Neo4j on your local machine
 [.icon]
-image:ROOT:icon-csvtodb.svg[]
+image:ROOT:icon-neo4j.svg[]
 
 [.description]
-Discover strategies to model your data and to improve your workflow.
+Learn how to get started with Neo4j on your local machine, including installing and running the database on macOS.
 
 [.link]
-link:{docs-home}/model[]
+xref:quick-start-macos.adoc[]
 
-=== Import data to Neo4j
 
+=== Get started with Neo4j using Docker
 [.icon]
-image:ROOT:icon-import.svg[]
+image:ROOT:icon-neo4j.svg[]
 
 [.description]
-Read more about the different ways of importing data to your Neo4j graph database.
+Learn how to get started with Neo4j using Docker.
 
 [.link]
-link:{docs-home}/import/[]
+xref:quick-start-docker.adoc[]
 
-=== Create applications with Neo4j
+=== Get started with Neo4j on the Desktop
 
 [.icon]
-image:ROOT:icon-code.svg[]
+image:ROOT:icon-neo4j.svg[]
 
 [.description]
-Run through detailed examples of how to integrate Neo4j with your preferred programming language. 
+Learn how to get started with Neo4j on the Desktop.
 
 [.link]
-link:{docs-home}/create-applications[]
+xref:quick-start-desktop.adoc[]
 
-=== Data science with Neo4j
+
+=== Other deployment options
 
 [.icon]
-image:ROOT:icon-gds.svg[]
+image:ROOT:icon-neo4j.svg[]
 
 [.description]
-Learn how to use Neo4j Graph Data Science, a library of graph algorithms for analysts and data scientists.
+Learn about other ways to deploy Neo4j, including on different platforms and environments.
 
 [.link]
-link:{docs-home}/gds[]
-
-=== Visualize data in Neo4j
-
-[.icon]
-image:ROOT:icon-dataviz.svg[]
-
-[.description]
-Learn how to export your graph data in Neo4j for display as a visualization.
-
-[.link]
-link:{docs-home}/visualize/[]
-
-[.widget.highlights]
-== Tutorials & How-to guides
-
-[.icon]
-image:ROOT:highlights.svg[]
-
-[.caption]
-GraphAcademy courses
-
-[.list]
-* link:{docs-home}/genai/tutorials/embeddings-vector-indexes/[Embedding & Vector Indexes Tutorial]
-* xref:data-import/relational-to-graph-import.adoc[Import from a relational database into Neo4j]
-* xref:cypher/recommendation-engine.adoc[Build a Cypher recommendation engine]
-* link:{docs-home}/operations-manual/current/tutorial/tutorial-composite-database/[Set up and use a composite database]
-* link:{docs-home}/cdc/current/procedures/query-examples/[Capture and track changes in real-time]
-* link:{docs-home}/graph-data-science-client/current/tutorials/centrality-algorithms/[Apply centrality algorithms to your graph]
-
-[.next-steps]
-== Licenses and disclaimers
-
-[.link]
-* link:{docs-home}/license[Licenses and disclaimers]
+xref:deployment-options.adoc[]
