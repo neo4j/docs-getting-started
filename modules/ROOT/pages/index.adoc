@@ -67,13 +67,13 @@ Learn how to get started with Neo4j using Docker.
 [.link]
 xref:quick-start-docker.adoc[]
 
-=== Get started with Neo4j on the Desktop
+=== Get started with Neo4j on Neo4j Desktop
 
 [.icon]
 image:ROOT:icon-neo4j.svg[]
 
 [.description]
-Learn how to get started with Neo4j on the Desktop.
+Learn how to get started with Neo4j on Neo4j Desktop.
 
 [.link]
 xref:quick-start-desktop.adoc[]
