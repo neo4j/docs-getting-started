@@ -245,7 +245,7 @@ RETURN p.name
 |===
 
 [[concept-update]]
-=== Add to, change, and delete data
+=== Add, change, and delete data
 
 To add to data that already exists, first find it with `MATCH`, and then use it in `CREATE`.
 The following query adds another actor to the same movie:
