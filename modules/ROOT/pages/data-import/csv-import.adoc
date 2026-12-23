@@ -4,7 +4,7 @@
 :page-pagination:
 
 Neo4j supports xref:data-import/index.adoc#_methods_comparison[different methods] of importing data.
-Which method to use depends on factors like dataset size, link:{docs-home}/deployment-method[deployment method], and familiarity with Cypher.
+Which method to use depends on factors like dataset size, link:{docs-home}/deployment-options[deployment method], and familiarity with Cypher.
 This guide shows how to import CSV data into Neo4j using link:https://neo4j.com/docs/cypher-manual/current/clauses/load-csv/[`LOAD CSV`] command.
 
 [TIP]

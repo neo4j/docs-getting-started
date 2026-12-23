@@ -151,7 +151,7 @@ If you want to open your CSV file from another location, you need to change the 
 === Security
 
 It is *strongly recommended* to permit resource loading only over secure protocols such as HTTPS instead of insecure protocols like HTTP.
-This can be done by limiting the link:{neo4j-docs-base-uri}/operations-manual/{page-version}/authentication-authorization/load-privileges/#access-control-load-cidr/[load privileges] to only trusted sources that use secure protocols.
+This can be done by limiting the link:{neo4j-docs-base-uri}/operations-manual/current/authentication-authorization/load-privileges/#access-control-load-cidr[load privileges] to only trusted sources that use secure protocols.
 
 If allowing an insecure protocol is unavoidable, you need to add the JVM argument `-Dsun.net.http.allowRestrictedHeaders=true` to the configuration setting link:https://neo4j.com/docs/operations-manual/current/configuration/configuration-settings/#config_server.jvm.additional[`server.jvm.additional`] to avoid automatic blocking from Neo4j's built-in security checks.
 
