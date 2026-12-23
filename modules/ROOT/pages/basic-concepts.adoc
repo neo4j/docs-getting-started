@@ -13,10 +13,10 @@ When you have finished, choose a <<next-steps,quick start guide>> and run the ex
 
 A database is an organized collection of data that lets you store, retrieve, and update information efficiently.
 Many databases structure the data into tables or documents.
-A *graph database* structures the data as entities and the connections between them, much like how you would sketch connections on a whiteboard.
+A _graph database_ structures the data as entities and the connections between them, much like how you would sketch connections on a whiteboard.
 Neo4j is a graph database. 
 
-This matters when the connections are what you are interested in, for example:
+The graph structure is suitable when the connections are what you are interested in, for example:
 
 * Which movies has this actor appeared in, and who directed them?
 * Which products do people who bought this one also buy?
@@ -39,7 +39,7 @@ If you already know relational databases, these are the closest equivalents:
 [[graph-model]]
 == The property graph model
 
-Neo4j organizes data as *nodes* that are connected by *relationships*.
+Neo4j organizes data as _nodes_ that are connected by _relationships_.
 Both can hold details about the data, called _properties_.
 This is known as the _property graph model_.
 
@@ -48,7 +48,7 @@ The following sections build up a small graph about a movie, one concept at a ti
 [[concept-nodes]]
 === Nodes
 
-A _node_ represents a thing in your data, such as a person, a movie, a product, or a city.
+Nodes represent entities in your data, such as a person, a thing, an event, a concept, or any other thing you want to keep track of.
 The simplest possible graph is a single node:
 
 .A single node
@@ -57,16 +57,15 @@ image::graph_single_node-arr.svg[A node for Tom Hanks,width=150]
 [[concept-labels]]
 === Labels
 
-A _label_ says what kind of thing a node is.
-The node above has two labels, `Person` and `Actor`.
-
-Labels group nodes, so that you can ask questions about one group, such as all people or all movies.
+Labels are like tags.
+They are used to group nodes, so that you can ask questions about one group, such as all people or all movies.
 A node can have any number of labels, including none.
+The node above has two labels, `Person` and `Actor`.
 
 [[concept-properties]]
 === Properties
 
-A _property_ is a named value that describes something, written as a key-value pair.
+Properties are named values that describe nodes or relationships, written as key-value pairs.
 The node above has two properties: `name`, with the value `'Tom Hanks'`, and `born`, with the value `1956`.
 
 A property value can be, for example, text, a number, `true` or `false`, a date, or a list of such values.
@@ -75,7 +74,7 @@ Nodes with the same label do not need to have the same properties.
 [[concept-relationships]]
 === Relationships
 
-A _relationship_ connects two nodes and says how they are related.
+Relationships connect two nodes and say how they are related.
 The following graph adds a movie, its director, and the relationships between the three nodes:
 
 .A small property graph
@@ -84,7 +83,7 @@ image::graph_simple-arr.svg[Tom Hanks acted in Forrest Gump and Robert Zemeckis 
 Every relationship has:
 
 * A _type_, which names the connection, such as `ACTED_IN` or `DIRECTED`.
-It has exactly one.
+Each relationship has exactly one type.
 * A _start node_ and an _end node_, which give it a _direction_.
 Tom Hanks acted in Forrest Gump, not the other way around.
 * Optionally, properties of its own.
@@ -120,7 +119,7 @@ A good way to start is to describe your data in plain sentences, for example, "S
 Names are case-sensitive, and the following naming convention is recommended:
 
 .Naming conventions
-[options="header"]
+[options="header", cols="1,3,2"]
 |===
 | Graph entity      | Recommended style                                            | Examples
 | Node label        | PascalCase (capitalized words, no separators)                | `(:Person)`, `(:VehicleOwner)`
@@ -131,7 +130,7 @@ Names are case-sensitive, and the following naming convention is recommended:
 [[concept-cypher]]
 == Cypher
 
-_Cypher_ is Neo4j's query language.
+Cypher® is Neo4j's query language.
 You use it to add, find, change, and delete data.
 Instead of describing the steps to take, you describe the pattern that you are interested in, and Neo4j works out how to find it.
 
@@ -148,7 +147,7 @@ Nodes are written in parentheses, which resemble circles, and relationships are 
 
 This pattern reads as "a person acted in a movie".
 
-[options="header"]
+[options="header", cols="1,3"]
 |===
 | You write | It means
 | `()` | Any node.
