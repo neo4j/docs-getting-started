@@ -11,10 +11,10 @@ When you have finished, choose a <<next-steps,quick start guide>> and run the ex
 [[what-is-a-graph-database]]
 == What is a graph database?
 
-A database stores information so that you can find it again.
-Many databases store it in tables or documents.
-A _graph database_ stores it as items and the connections between them, much as you would sketch it on a whiteboard.
-Neo4j is a graph database.
+A database is an organized collection of data that lets you store, retrieve, and update information efficiently.
+Many databases structure the data into tables or documents.
+A *graph database* structures the data as entities and the connections between them, much like how you would sketch connections on a whiteboard.
+Neo4j is a graph database. 
 
 This matters when the connections are what you are interested in, for example:
 
