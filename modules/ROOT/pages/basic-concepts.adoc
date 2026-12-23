@@ -91,7 +91,7 @@ Tom Hanks acted in Forrest Gump, not the other way around.
 The `ACTED_IN` relationship stores the roles that Tom Hanks played.
 
 Although a relationship always has a direction, you can follow it either way.
-You therefore do not need a second relationship that points back.
+Therefore, you do not need a second relationship in the opposite direction.
 
 [[concept-paths]]
 === Paths and traversals
