@@ -117,14 +117,15 @@ A good way to start is to describe your data in plain sentences, for example, "S
 * Verbs, such as _works for_, become relationship types.
 * Details, such as the date Sally started, become properties.
 
-Names are case-sensitive, and the following style is recommended:
+Names are case-sensitive, and the following naming convention is recommended:
 
+.Naming conventions
 [options="header"]
 |===
-| Item | Style | Example
-| Label | PascalCase | `VehicleOwner`
-| Relationship type | Upper case with underscores | `OWNS_VEHICLE`
-| Property | camelCase | `firstName`
+| Graph entity      | Recommended style                                            | Examples
+| Node label        | PascalCase (capitalized words, no separators)                | `(:Person)`, `(:VehicleOwner)`
+| Relationship type | SCREAMING_SNAKE_CASE (upper case, underscores as separators) | `[:PURCHASED]`, `[:OWNS_VEHICLE]`
+| Property          | camelCase (lower-case first word, capitalized thereafter)    | `name`, `firstName`
 |===
 
 [[concept-cypher]]
@@ -137,7 +138,7 @@ Instead of describing the steps to take, you describe the pattern that you are i
 [[concept-patterns]]
 === Patterns
 
-A Cypher pattern looks like a drawing of the graph.
+A Cypher pattern is a specific arrangement of nodes and relationships that can be matched in a graph.
 Nodes are written in parentheses, which resemble circles, and relationships are written as arrows:
 
 [source, cypher, role=noheader]
@@ -161,7 +162,7 @@ This name is called a _variable_.
 | `-[:ACTED_IN]-` | A relationship of type `ACTED_IN`, in either direction.
 |===
 
-A query is made of _clauses_, such as `CREATE`, `MATCH`, and `RETURN`, which say what to do with a pattern.
+A query is made of _clauses_, such as `CREATE`, `MATCH`, and `RETURN`, which specifies what a pattern should do.
 
 [[concept-create]]
 === Create data
@@ -275,7 +276,7 @@ DETACH DELETE p
 [[concept-schema]]
 == Schema, constraints, and indexes
 
-A _schema_ is a set of rules about what your data looks like.
+A _schema_ is a set of rules about how your data is connected.
 You do not have to define one before you add data.
 Later, you can add _constraints_, such as requiring a value to be unique, and _indexes_, which make queries faster.
 For more information, see link:{neo4j-docs-base-uri}/cypher-manual/current/schema/[Cypher Manual -> Schema].
