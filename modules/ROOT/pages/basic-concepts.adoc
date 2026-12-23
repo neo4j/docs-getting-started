@@ -193,7 +193,7 @@ RETURN a, r, b
 === Find data
 
 `MATCH` looks for a pattern in the graph, and `RETURN` says what to show.
-To read a property, write the variable, a dot, and the property name, for example, `movie.title`.
+To retrieve a property, give it a variable and connect it to the property key with a dot, for example, `movie.title`, where `movie` is the variable and `title` is the property key.
 
 The following query finds the movies that Tom Hanks acted in:
 
