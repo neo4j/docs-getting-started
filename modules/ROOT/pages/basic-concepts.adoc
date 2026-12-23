@@ -39,7 +39,7 @@ If you already know relational databases, these are the closest equivalents:
 [[graph-model]]
 == The property graph model
 
-Neo4j organizes data as _nodes_ that are connected by _relationships_.
+Neo4j organizes data as *nodes* that are connected by *relationships*.
 Both can hold details about the data, called _properties_.
 This is known as the _property graph model_.
 
