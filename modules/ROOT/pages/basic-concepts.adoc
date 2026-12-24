@@ -1,0 +1,351 @@
+[[basic-concepts]]
+= Neo4j basic concepts
+:description: What a new user needs to know before trying Neo4j: graph databases, the property graph model, Cypher, and where your data lives.
+
+This page explains what you need to know before you try Neo4j.
+It introduces graph databases, shows how data is structured as a graph, and walks you through your first queries in Cypher, Neo4j's query language.
+You do not need any experience with databases to follow it.
+
+When you have finished, choose a <<next-steps,quick start guide>> and run the examples yourself.
+
+[[what-is-a-graph-database]]
+== What is a graph database?
+
+A database is an organized collection of data that lets you store, retrieve, and update information efficiently.
+Many databases structure the data into tables or documents.
+A _graph database_ structures the data as entities and the connections between them, much like how you would sketch connections on a whiteboard.
+Neo4j is a graph database. 
+
+The graph structure is suitable when the connections are what you are interested in, for example:
+
+* Which movies has this actor appeared in, and who directed them?
+* Which products do people who bought this one also buy?
+* Which services stop working if this server goes down?
+
+In a relational database, you answer such questions by combining tables with `JOIN` operations, which are worked out each time you run a query.
+In Neo4j, the connections are stored together with the data, so a query follows them directly.
+
+If you already know relational databases, these are the closest equivalents:
+
+[options="header"]
+|===
+| Relational database | Graph database
+| Table | Label
+| Row | Node
+| Column | Property
+| Foreign key or join table | Relationship
+|===
+
+[[graph-model]]
+== The property graph model
+
+Neo4j organizes data as _nodes_ that are connected by _relationships_.
+Both can hold details about the data, called _properties_.
+This is known as the _property graph model_.
+
+The following sections build up a small graph about a movie, one concept at a time.
+
+[[concept-nodes]]
+=== Nodes
+
+Nodes represent entities in your data, such as a person, a thing, an event, a concept, or any other thing you want to keep track of.
+The simplest possible graph is a single node:
+
+.A single node
+image::graph_single_node-arr.svg[A node for Tom Hanks,width=150]
+
+[[concept-labels]]
+=== Labels
+
+Labels are like tags.
+They are used to group nodes, so that you can ask questions about one group, such as all people or all movies.
+A node can have any number of labels, including none.
+The node above has two labels, `Person` and `Actor`.
+
+[[concept-properties]]
+=== Properties
+
+Properties are named values that describe nodes or relationships, written as key-value pairs.
+The node above has two properties: `name`, with the value `'Tom Hanks'`, and `born`, with the value `1956`.
+
+A property value can be, for example, text, a number, `true` or `false`, a date, or a list of such values.
+Nodes with the same label do not need to have the same properties.
+
+[[concept-relationships]]
+=== Relationships
+
+Relationships connect two nodes and say how they are related.
+The following graph adds a movie, its director, and the relationships between the three nodes:
+
+.A small property graph
+image::graph_simple-arr.svg[Tom Hanks acted in Forrest Gump and Robert Zemeckis directed it,width=600]
+
+Every relationship has:
+
+* A _type_, which names the connection, such as `ACTED_IN` or `DIRECTED`.
+Each relationship has exactly one type.
+* A _start node_ and an _end node_, which give it a _direction_.
+Tom Hanks acted in Forrest Gump, not the other way around.
+* Optionally, properties of its own.
+The `ACTED_IN` relationship stores the roles that Tom Hanks played.
+
+Although a relationship always has a direction, you can follow it either way.
+Therefore, you do not need a second relationship in the opposite direction.
+
+[[concept-paths]]
+=== Paths and traversals
+
+You query a graph by moving from node to node along relationships.
+This is called a _traversal_.
+For example, to find out who directed the movies that Tom Hanks acted in, you start at Tom Hanks, follow `ACTED_IN` to a movie, and then follow `DIRECTED` to a person.
+
+The nodes and relationships that you pass through form a _path_, shown here with arrows for the direction of each relationship:
+
+[source, role=noheader]
+----
+(Tom Hanks)-[:ACTED_IN]->(Forrest Gump)<-[:DIRECTED]-(Robert Zemeckis)
+----
+
+[[concept-modeling]]
+=== Turn your own data into a graph
+
+A good way to start is to describe your data in plain sentences, for example, "Sally works for Neo4j".
+
+* Nouns, such as _Sally_ and _Neo4j_, usually become nodes.
+* The kinds of nouns, such as _person_ and _company_, become labels.
+* Verbs, such as _works for_, become relationship types.
+* Details, such as the date Sally started, become properties.
+
+Names are case-sensitive, and the following naming convention is recommended:
+
+.Naming conventions
+[options="header", cols="1,3,2"]
+|===
+| Graph entity      | Recommended style                                            | Examples
+| Node label        | PascalCase (capitalized words, no separators)                | `(:Person)`, `(:VehicleOwner)`
+| Relationship type | SCREAMING_SNAKE_CASE (upper case, underscores as separators) | `[:PURCHASED]`, `[:OWNS_VEHICLE]`
+| Property          | camelCase (lower-case first word, capitalized thereafter)    | `name`, `firstName`
+|===
+
+[[concept-cypher]]
+== Cypher
+
+Cypher® is Neo4j's query language.
+You use it to add, find, change, and delete data.
+Instead of describing the steps to take, you describe the pattern that you are interested in, and Neo4j works out how to find it.
+
+[[concept-patterns]]
+=== Patterns
+
+A Cypher pattern is a specific arrangement of nodes and relationships that can be matched in a graph.
+Nodes are written in parentheses, which resemble circles, and relationships are written as arrows:
+
+[source, cypher, role=noheader]
+----
+(:Person)-[:ACTED_IN]->(:Movie)
+----
+
+This pattern reads as "a person acted in a movie".
+
+[options="header", cols="1,3"]
+|===
+| You write | It means
+| `()` | Any node.
+| `(:Person)` | A node with the label `Person`.
+| `(:Person:Actor)` | A node with both labels.
+| `(p:Person)` | A `Person` node that you call `p`, so that you can refer to it later in the query.
+This name is called a _variable_.
+| `(:Person {name: 'Tom Hanks'})` | A `Person` node with this value of the `name` property.
+| `-[:ACTED_IN]->` | A relationship of type `ACTED_IN`, pointing to the right.
+| `<-[:DIRECTED]-` | A relationship of type `DIRECTED`, pointing to the left.
+| `-[:ACTED_IN]-` | A relationship of type `ACTED_IN`, in either direction.
+|===
+
+A query is made of _clauses_, such as `CREATE`, `MATCH`, and `RETURN`, which specifies what a pattern should do.
+
+[[concept-create]]
+=== Create data
+
+`CREATE` adds the nodes and relationships that you draw.
+The following query creates the movie graph shown earlier:
+
+[source, cypher]
+----
+CREATE (tom:Person:Actor {name: 'Tom Hanks', born: 1956}),
+       (forrest:Movie {title: 'Forrest Gump', released: 1994}),
+       (robert:Person {name: 'Robert Zemeckis', born: 1951}),
+       (tom)-[:ACTED_IN {roles: ['Forrest']}]->(forrest),
+       (robert)-[:DIRECTED]->(forrest)
+----
+
+Run this query once.
+Running it again creates a second copy of the data.
+
+To see your graph, run:
+
+[source, cypher]
+----
+MATCH (a)-[r]->(b)
+RETURN a, r, b
+----
+
+[[concept-read]]
+=== Find data
+
+`MATCH` looks for a pattern in the graph, and `RETURN` says what to show.
+To retrieve a property, give it a variable and connect it to the property key with a dot, for example, `movie.title`, where `movie` is the variable and `title` is the property key.
+
+The following query finds the movies that Tom Hanks acted in:
+
+[source, cypher]
+----
+MATCH (:Person {name: 'Tom Hanks'})-[:ACTED_IN]->(movie:Movie)
+RETURN movie.title AS T
+----
+
+.Result
+[role="queryresult",options="header",cols="<m"]
+|===
+| movie.title
+| 'Forrest Gump'
+|===
+
+You can make a pattern longer to follow more relationships.
+`AS` gives a column in the result a different name.
+This query also finds who directed those movies:
+
+[source, cypher]
+----
+MATCH (:Person {name: 'Tom Hanks'})-[:ACTED_IN]->(movie:Movie)<-[:DIRECTED]-(director:Person)
+RETURN movie.title AS movieTitle, director.name AS directorName
+----
+
+.Result
+[role="queryresult",options="header",cols="2*<m"]
+|===
+| movieTitle | directorName
+| 'Forrest Gump' | 'Robert Zemeckis'
+|===
+
+Use `WHERE` to add conditions.
+The following query finds the people born after 1955:
+
+[source, cypher]
+----
+MATCH (p:Person)
+WHERE p.born > 1955
+RETURN p.name
+----
+
+.Result
+[role="queryresult",options="header",cols="<m"]
+|===
+| p.name
+| 'Tom Hanks'
+|===
+
+[[concept-update]]
+=== Add, change, and delete data
+
+To add to data that already exists, first find it with `MATCH`, and then use it in `CREATE`.
+The following query adds another actor to the same movie:
+
+[source, cypher]
+----
+MATCH (movie:Movie {title: 'Forrest Gump'})
+CREATE (:Person:Actor {name: 'Robin Wright', born: 1966})-[:ACTED_IN {roles: ['Jenny']}]->(movie)
+----
+
+Use `SET` to add or change a property:
+
+[source, cypher]
+----
+MATCH (p:Person {name: 'Robin Wright'})
+SET p.nationality = 'American'
+----
+
+Use `DETACH DELETE` to delete a node together with its relationships:
+
+[source, cypher]
+----
+MATCH (p:Person {name: 'Robin Wright'})
+DETACH DELETE p
+----
+
+[[concept-schema]]
+== Schema, constraints, and indexes
+
+A _schema_ is a set of rules about how your data is connected.
+You do not have to define one before you add data.
+Later, you can add _constraints_, such as requiring a value to be unique, and _indexes_, which make queries faster.
+For more information, see link:{neo4j-docs-base-uri}/cypher-manual/current/schema/[Cypher Manual -> Schema].
+
+[[concept-where-data-lives]]
+== Where your data lives
+
+You can use Neo4j in two ways:
+
+* _Neo4j Aura_ is a fully automated graph platform offered as a cloud service.
+It brings together the capabilties of several tools, services, and operations from the Neo4j catalog. 
+For more information, see link:{neo4j-docs-base-uri}/aura/[Neo4j Aura documentation].
+* _Self-managed Neo4j_ is software that you install and run yourself, on your computer, local servers, Docker, or other environments for which you are responsible.
+It is available as the free Community Edition and as the commercial Enterprise Edition.
+* _Neo4j Desktop_ is an application for working with Neo4j on your own computer.
+It includes a free Developer license with the features of Enterprise Edition, for one person on one machine.
+
+For all available deployment options, see xref:deployment-options[Deployment options].
+
+In all cases, your graph is stored in a _database_.
+
+[[concept-aura]]
+=== Neo4j Aura
+
+In Aura, you work with the following:
+
+Instance::
+A Neo4j environment that Aura runs for you in the cloud.
+You connect to an instance to work with its data.
+It contains a `system` database and a default database named `neo4j`.
+
+Project::
+A group of instances.
+Access, permissions, and billing are managed per project.
+
+Organization::
+The top level, which contains one or more projects.
+
+For more information, see link:{neo4j-docs-base-uri}/aura/[Neo4j Aura documentation].
+
+[[concept-self-managed]]
+=== Self-managed Neo4j
+
+The software that runs and manages your databases is called the _DBMS_ (Database Management System).
+It contains a `system` database, which holds information about the DBMS itself, and at least one database for your data.
+In a new installation, that database is called `neo4j`.
+Community Edition supports one such database, and Enterprise Edition supports many.
+
+For production use, Enterprise Edition can run on several servers that keep copies of your databases, which is called a _cluster_.
+
+For more information, see link:{neo4j-docs-base-uri}/operations-manual/current/[Operations Manual].
+
+[[next-steps]]
+== Next steps
+
+Choose a quick start guide and run the queries from this page.
+Each guide shows you how to get Neo4j running and how to access its query interface.
+
+// Replace the guide names with xrefs once the quick start pages exist.
+[options="header"]
+|===
+| If you want to | Follow
+| Try Neo4j in the cloud, without installing anything | xref:quick-start-guide-with-aura-free[Quick start guide with Aura Free]
+| Run Neo4j Community Edition on a Mac | xref:quick-start-guide-with-community-edition-macos[Quick start guide with Community Edition (macOS)]
+| Run Neo4j Community Edition in a container | xref:quick-start-guide-with-community-edition-docker[Quick start guide with Community Edition (Docker)]
+| Work with Neo4j in a desktop application | xref:quick-start-guide-with-neo4j-desktop[Quick start guide with Neo4j Desktop]
+|===
+
+To learn more, see the following:
+
+* link:{neo4j-docs-base-uri}/cypher-manual/current/queries/concepts/[Cypher Manual -> Core concepts]
+* link:{neo4j-docs-base-uri}/operations-manual/current/database-administration/[Operations Manual -> Database administration]
+* link:https://graphacademy.neo4j.com/courses/neo4j-fundamentals/[Neo4j GraphAcademy -> Neo4j Fundamentals]

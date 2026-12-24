@@ -1,0 +1,3 @@
+= About Neo4j and Aura
+
+Learn what Neo4j is and how to use it in your projects, including Neo4j Aura, the fully managed cloud service.
