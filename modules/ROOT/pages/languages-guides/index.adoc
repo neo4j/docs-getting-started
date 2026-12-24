@@ -10,7 +10,7 @@
 :page-ad-underline-role: button
 :page-ad-underline: Start on AuraDB
 
-This page lists the officially supported libraries and APIs that you can use to link:{docs-home}/create-aplications[create an application].
+This page lists the officially supported libraries and APIs that you can use to link:{docs-home}/create-applications[create an application].
 
 == Libraries
 
