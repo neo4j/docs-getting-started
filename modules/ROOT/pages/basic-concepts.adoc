@@ -200,7 +200,7 @@ The following query finds the movies that Tom Hanks acted in:
 [source, cypher]
 ----
 MATCH (:Person {name: 'Tom Hanks'})-[:ACTED_IN]->(movie:Movie)
-RETURN movie.title AS T
+RETURN movie.title
 ----
 
 .Result
@@ -286,14 +286,14 @@ For more information, see link:{neo4j-docs-base-uri}/cypher-manual/current/schem
 You can use Neo4j in two ways:
 
 * _Neo4j Aura_ is a fully automated graph platform offered as a cloud service.
-It brings together the capabilties of several tools, services, and operations from the Neo4j catalog. 
+It brings together the capabilities of several tools, services, and operations from the Neo4j catalog. 
 For more information, see link:{neo4j-docs-base-uri}/aura/[Neo4j Aura documentation].
 * _Self-managed Neo4j_ is software that you install and run yourself, on your computer, local servers, Docker, or other environments for which you are responsible.
 It is available as the free Community Edition and as the commercial Enterprise Edition.
 * _Neo4j Desktop_ is an application for working with Neo4j on your own computer.
 It includes a free Developer license with the features of Enterprise Edition, for one person on one machine.
 
-For all available deployment options, see xref:deployment-options[Deployment options].
+For all available deployment options, see xref:deployment-options.adoc[Deployment options].
 
 In all cases, your graph is stored in a _database_.
 
@@ -334,14 +334,14 @@ For more information, see link:{neo4j-docs-base-uri}/operations-manual/current/[
 Choose a quick start guide and run the queries from this page.
 Each guide shows you how to get Neo4j running and how to access its query interface.
 
-// Replace the guide names with xrefs once the quick start pages exist.
+// The Aura and Desktop quick start pages do not exist yet.
 [options="header"]
 |===
 | If you want to | Follow
-| Try Neo4j in the cloud, without installing anything | xref:quick-start-guide-with-aura-free[Quick start guide with Aura Free]
-| Run Neo4j Community Edition on a Mac | xref:quick-start-guide-with-community-edition-macos[Quick start guide with Community Edition (macOS)]
-| Run Neo4j Community Edition in a container | xref:quick-start-guide-with-community-edition-docker[Quick start guide with Community Edition (Docker)]
-| Work with Neo4j in a desktop application | xref:quick-start-guide-with-neo4j-desktop[Quick start guide with Neo4j Desktop]
+| Try Neo4j in the cloud, without installing anything | xref:get-started-neo4j-aura.adoc[Get started with Aura Free]
+| Run Neo4j Community Edition on a Mac | xref:get-started-neo4j-macos.adoc[Get started with Neo4j on macOS]
+| Run Neo4j Community Edition in a container | xref:get-started-neo4j-docker.adoc[Get started with Neo4j in Docker]
+| Work with Neo4j in a desktop application | xref:get-started-neo4j-desktop.adoc[Get started with Neo4j Desktop]
 |===
 
 To learn more, see the following:
