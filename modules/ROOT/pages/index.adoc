@@ -14,18 +14,18 @@
 Learn what Neo4j is and how to get started with it, whether you are using the cloud service Aura, running it locally, or using Docker or Neo4j Desktop.
 Getting to know the basics will help you make the most of Neo4j from the start.
 
-=== About Neo4j and Aura
+=== About Neo4j
 
 [.icon]
 image:ROOT:icon-neo4j.svg[]
 
 [.description]
-Learn what Neo4j is and how to use it in your projects, including Neo4j Aura, the fully managed cloud service.
+Learn about Neo4j, Aura, and the Neo4j ecosystem.
 
 [.link]
 xref:about-neo4j-aura.adoc[]
 
-=== Basic concepts
+=== Neo4j basic concepts
 
 [.icon]
 image:ROOT:icon-graph.svg[]

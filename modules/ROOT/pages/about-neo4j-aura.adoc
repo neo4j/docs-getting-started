@@ -3,9 +3,9 @@
 :description: An overview of Neo4j, Neo4j Aura, and the products around them.
 
 Neo4j is a graph database platform that enables organizations to model, store, and query connected data efficiently.
-Neo4j combines the capabilities of a property graph database with graph analytics, AI integrations, and a suite of tools to help you work with connected data effectively.
+Neo4j combines the capabilities of a property graph database with graph analytics, AI integrations, and a suite of tools to help you work with connected data efficiently.
 
-This page provides an overview of Neo4j, the Neo4j Aura cloud service, and the broader ecosystem of products and tools around Neo4j.
+This page provides an overview of Neo4j, its Neo4j Aura cloud service, self-managed deployments, and the broader ecosystem of products and tools around them.
 
 [[about-neo4j]]
 == What is Neo4j?
@@ -13,8 +13,8 @@ This page provides an overview of Neo4j, the Neo4j Aura cloud service, and the b
 Neo4j is a property graph database.
 It supports ACID-compliant transactions, and is designed for optimal management, storage, and traversal of nodes and relationships.
 
-Neo4j is scalable and can be deployed as a standalone server or across multiple machines in a fault-tolerant cluster for production environments, both on-premises and in the cloud.
-Other features for production applications include unlimited horizontal scaling with automatic sharding and graph analytics capabilities.
+Neo4j is scalable and can be deployed as a standalone server or across multiple servers in a fault-tolerant cluster for production environments, both on-premises and in the cloud.
+Other features for production applications include composite databases and Infinigraph -- unlimited horizontal scaling with automatic sharding and graph analytics capabilities.
 
 
 [[about-ecosystem]]
@@ -63,7 +63,7 @@ The following work with both Aura and self-managed Neo4j:
 Neo4j Aura is a fully managed cloud service, available on Amazon Web Services (AWS), Google Cloud, and Microsoft Azure.
 Neo4j deploys and runs the software, and you work with your data.
 
-You use the _Aura console_ in your web browser to import data, run queries, visualize the results, and monitor your databases.
+You use the link:https://console.neo4j.io/[Aura console] in your web browser to import data, run queries, visualize the results, and monitor your databases.
 The console is organized into an _organization_, which contains _projects_, which contain your database _instances_.
 You manage users and billing in the same place.
 
@@ -74,24 +74,25 @@ The database service, AuraDB, is available in the following tiers:
 * _AuraDB Business Critical_ -- high availability for critical workloads.
 * _AuraDB Virtual Dedicated Cloud_ -- a dedicated, isolated environment.
 
-For what each tier includes, see link:https://neo4j.com/pricing/[Neo4j pricing].
+For more information on what each tier includes, see link:{neo4j-docs-base-uri}/aura/[Neo4j Aura documentation].
 
 [[about-self-managed]]
 == Self-managed Neo4j
 
-With self-managed Neo4j, you deploy the software in your own infrastructure and have full control of it, for example, to meet regulatory and compliance requirements.
+With self-managed Neo4j, you deploy Neo4j in your own infrastructure and have full control of it.
 You can run it on Linux, macOS, or Windows, in Docker or Kubernetes, or on your own cloud account.
 
 It is available in the following editions:
 
-* _Community Edition_ -- fully functional for single-instance deployments, and free and open source.
+* _Community Edition_ -- fully functional for single-server deployments, and free and open source.
 It is suited for learning, personal projects, and applications in small workgroups.
 * _Enterprise Edition_ -- commercial, for production systems that need scale and availability.
-It adds, among other things, clustering, online backup, and role-based access control.
+It adds key features for performance and scalability, such as a clustering architecture and online backup functionality, as well as advanced security and monitoring capabilities.
 * _Infinigraph_ -- a specialized Enterprise Edition with unlimited horizontal scaling through automatic sharding, and graph analytics.
 It requires a separate subscription.
-
-To develop on your own computer, you can use _Neo4j Desktop_, which includes a free Developer license.
-It is not suited for production.
+See link:{neo4j-docs-base-uri}/operations-manual/current/scalability/sharded-property-databases/overview/[Operations Manual -> Infinigraph] for more information.
+* Neo4j Desktop -- a client application to help you work with Neo4j locally, on- or offline.
+It allows you to develop on your own computer, which includes a free Developer license, which provides access to all the features of Neo4j Enterprise Edition for development purposes by an individual person on a single machine.
+For more information, see link:{neo4j-docs-base-uri}/desktop/current/[Neo4j Desktop documentation].
 
 For a detailed comparison, see link:{neo4j-docs-base-uri}/operations-manual/current/introduction/#edition-details[Operations Manual -> Key features per edition].
