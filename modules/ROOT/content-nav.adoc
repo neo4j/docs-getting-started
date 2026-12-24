@@ -1,12 +1,13 @@
-* *Get started* 
-* xref:index.adoc[Introduction]
+* xref:index.adoc[]
 * xref:about-neo4j-aura.adoc[]
 * xref:basic-concepts.adoc[]
-* xref:quick-start-aura.adoc[]
-* xref:quick-start-macos.adoc[]
-* xref:quick-start-docker.adoc[]
-* xref:quick-start-desktop.adoc[]
+* xref:get-started-neo4j-aura.adoc[]
+* xref:get-started-neo4j-macos.adoc[]
+* xref:get-started-neo4j-docker.adoc[]
+* xref:get-started-neo4j-desktop.adoc[]
 * xref:deployment-options.adoc[]
+
+//The be removed from the new documentation structure:
 // * xref:graph-database.adoc[What is a graph database]
 // ** xref:appendix/graphdb-concepts/index.adoc[Graph database concepts]
 // *** xref:appendix/graphdb-concepts/graphdb-vs-rdbms.adoc[]
@@ -23,6 +24,8 @@
 // ** xref:cypher/recommendation-engine.adoc[Build a recommendation engine]
 // ** xref:cypher/resources.adoc[]
 
+
+//TO be moved under Learn more
 // * *Work with data*
 
 // * xref:data-modeling/index.adoc[Model data]
@@ -53,13 +56,18 @@
 // ** link:{docs-home}/ogm[Neo4j OGM]
 // ** xref:languages-guides/community-drivers/index.adoc[]
 
+//The be removed from the new documentation structure:
 // * link:{docs-home}/connectors[Connect data sources]
 
+//The be removed from the new documentation structure:
 // * xref:gds/index.adoc[Get insights from data]
 
+//Not sure if this should be removed or moved under Learn more
 // * xref:graph-visualization/graph-visualization.adoc[Create data visualizations]
 // ** xref:graph-visualization/graph-visualization-tools.adoc[]
 
+
+//Moved under References
 // * *Reference*
 
 // * xref:appendix/example-data.adoc[Example datasets]

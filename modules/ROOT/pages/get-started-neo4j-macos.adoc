@@ -1,0 +1,170 @@
+[[quick-start-macos]]
+= Get started with Neo4j on macOS
+:description: Install Neo4j Community Edition on macOS with Homebrew, connect to it with Neo4j Browser, and run your first Cypher queries.
+
+This guide shows you how to install Neo4j Community Edition on a Mac, connect to it, and run the examples from xref:basic-concepts.adoc[Neo4j basic concepts].
+
+[[macos-before-you-begin]]
+== Before you begin
+
+You need the following:
+
+* A Mac with a supported version of macOS.
+For the supported versions, see link:{neo4j-docs-base-uri}/operations-manual/current/installation/requirements/[Operations Manual -> System requirements].
+* link:https://brew.sh/[Homebrew], a package manager for macOS.
+
+You do not need to install Java separately.
+Homebrew installs the Java version that Neo4j needs.
+
+[[macos-install]]
+== Install Neo4j
+
+. In your terminal, install Neo4j Community Edition by running the following command:
++
+[source, shell]
+----
+brew install neo4j
+----
++
+Homebrew also installs Cypher Shell, a command-line tool for running queries.
+For more information, see link:{neo4j-docs-base-uri}/operations-manual/current/cypher-shell[Operations Manual -> Cypher Shell].
+
+. Start Neo4j in the background:
++
+[source, shell]
+----
+brew services run neo4j
+----
++
+Neo4j runs until you stop it, log out, or restart your Mac.
+To start it automatically every time you log in, use `brew services start neo4j` instead.
+
+. Check that Neo4j is running:
++
+[source, shell]
+----
+brew services info neo4j
+----
+
+[[macos-connect]]
+== Connect to Neo4j
+
+Neo4j Browser is a web interface for running queries and viewing the results, and it is included in your installation.
+
+. In a web browser, open _\http://localhost:7474_.
+If the page does not load, wait a few seconds for Neo4j to finish starting, and then reload the page.
+. Connect with the following details:
++
+[options="header", cols="1,2"]
+|===
+| Field | Value
+| Protocol | `neo4j://`
+| Connection URL | `localhost:7687`
+| Database user | `neo4j`
+| Password | `neo4j`
+|===
++
+. When prompted, enter a new password of at least eight characters.
+
+[TIP]
+====
+If you prefer to work in the terminal, run `cypher-shell -u neo4j -p neo4j`.
+When prompted, enter a new password for the `neo4j` user.
+In Cypher Shell, end each query with a semicolon (`;`).
+====
+
+[[macos-run-examples]]
+== Run the examples
+
+To run a query in Neo4j Browser, paste it into the query editor and click the run button.
+Run one query at a time.
+
+. Create the movie graph:
++
+[source, cypher]
+----
+CREATE (tom:Person:Actor {name: 'Tom Hanks', born: 1956}),
+       (forrest:Movie {title: 'Forrest Gump', released: 1994}),
+       (robert:Person {name: 'Robert Zemeckis', born: 1951}),
+       (tom)-[:ACTED_IN {roles: ['Forrest']}]->(forrest),
+       (robert)-[:DIRECTED]->(forrest)
+----
++
+Run this query only once.
+Running it again creates a second copy of the data.
+
+. View the graph:
++
+[source, cypher]
+----
+MATCH (a)-[r]->(b)
+RETURN a, r, b
+----
++
+Neo4j Browser displays the result as three nodes connected by two relationships.
+
+. Continue with the examples in xref:basic-concepts.adoc#concept-read[Find data] and xref:basic-concepts.adoc#concept-update[Add, change, and delete data].
+
+[[macos-stop-remove]]
+== Stop or remove Neo4j
+
+[[macos-stop]]
+=== Stop Neo4j
+
+Stopping Neo4j keeps your data:
+
+[source, shell]
+----
+brew services stop neo4j
+----
+
+To start Neo4j again, run `brew services run neo4j`.
+
+[[macos-delete-data]]
+=== Start over with an empty database
+
+To delete all nodes and relationships, run the following query:
+
+[source, cypher]
+----
+MATCH (n)
+DETACH DELETE n
+----
+
+[WARNING]
+====
+This query permanently deletes all the data in the database.
+====
+
+[[macos-uninstall]]
+=== Uninstall Neo4j
+
+. Stop Neo4j:
++
+[source, shell]
+----
+brew services stop neo4j
+----
+
+. Uninstall Neo4j:
++
+[source, shell]
+----
+brew uninstall neo4j
+----
++
+Uninstalling Neo4j also uninstalls Cypher Shell but does not remove your data and log files.
+
+. (Optional) To delete your data and log files permanently, run:
++
+[source, shell]
+----
+rm -rf "$(brew --prefix)/var/neo4j" "$(brew --prefix)/var/log/neo4j" "$(brew --prefix)/var/log/neo4j.log"
+----
+
+[[macos-next-steps]]
+== Next steps
+
+* link:{neo4j-docs-base-uri}/cypher-manual/current/queries/concepts/[Cypher Manual -> Core concepts] -- Learn more about Cypher.
+* link:https://graphacademy.neo4j.com/courses/neo4j-fundamentals/[Neo4j GraphAcademy -> Neo4j Fundamentals] -- Learn more about Neo4j Fundamentals.
+* link:{neo4j-docs-base-uri}/operations-manual/current/installation/osx/[Operations Manual -> macOS installation] -- Learn about other installation methods and configuration.
