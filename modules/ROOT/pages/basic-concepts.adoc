@@ -334,7 +334,6 @@ For more information, see link:{neo4j-docs-base-uri}/operations-manual/current/[
 Choose a quick start guide and run the queries from this page.
 Each guide shows you how to get Neo4j running and how to access its query interface.
 
-// The Aura and Desktop quick start pages do not exist yet.
 [options="header"]
 |===
 | If you want to | Follow
