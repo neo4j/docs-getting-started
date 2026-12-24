@@ -12,6 +12,7 @@ permissions:
 on:
   push:
     branches:
+    - 'get-started-tab'
     - 'dev'
     - 'main'
   workflow_dispatch:
