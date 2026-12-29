@@ -1,1 +1,143 @@
 = Deployment options
+:description: An overview of the different deployment options for Neo4j and links to the relevant documentation.
+
+Neo4j can be deployed in different ways, depending on your requirements and infrastructure.
+You can use Neo4j Aura, the fully-managed cloud service, deploy and manage Neo4j yourself on your own servers, in containers, or on a cloud platform. +
+This page lists all available deployment options with links to relevant documentation.
+
+== Fully-managed
+
+Neo4j Aura is a fully-managed cloud service where Neo4j hosts and operates the database for you.
+It is offered as different products and tiers to suit various use cases and requirements.
+
+[cols="1s,3,2",options="header"]
+|===
+| Option
+| Use it when
+| Documentation
+
+| Neo4j AuraDB
+| You want to use Neo4j as a fully-managed cloud service.
+Neo4j AuraDB is also available on link:https://aws.amazon.com/marketplace/pp/prodview-xd42uzj2v7dae?sr=0-0&ref_=ucaf&applicationId=AWSMPContessaAWS[AWS], link:https://console.cloud.google.com/marketplace/product/neo4j-mp-public/neo4j-aura[Google Cloud], and link:https://azuremarketplace.microsoft.com/en-us/marketplace/apps/neo4j.neo4j-aura[Microsoft Azure].
+| link:{neo4j-docs-base-uri}/aura/[Neo4j Aura]
+
+| Aura Graph Analytics
+| You want to run graph analytics on data stored anywhere, from AuraDB and self-managed Neo4j instances to non-Neo4j data sources.
+| link:{neo4j-docs-base-uri}/aura/graph-analytics/[Aura Graph Analytics]
+
+| Aura Graph Analytics plugin
+| When you want to run graph analytics in AuraDB Professional.
+| link:{neo4j-docs-base-uri}/aura/graph-analytics/alternative-deployments/#aura-gds-plugin[Aura Graph Analytics plugin]
+
+| AuraDS Enterprise
+| When you want to use AuraDS is the fully managed version of the Graph Data Science library, where the Graph Analytics plugin is deployed by default and optimized for analytical use cases. Available as AuraDS Enterprise and AuraDS Professional.
+| link:{neo4j-docs-base-uri}/aura/graph-analytics/alternative-deployments/#aura-ds/[AuraDS]
+|===
+
+[TIP]
+====
+For more information on the different graph analytics deployment options, see link:{neo4j-docs-base-uri}/aura/graph-analytics/#comparison[Graph analytics in Aura -> Aura deployment comparison]. +
+For more information on AuraDB tiers, see link:{neo4j-docs-base-uri}/aura/[Neo4j Aura documentation]. +
+For information on the different Aura deployment options and their pricing, see link:https://neo4j.com/pricing/#graph-database[Neo4j Pricing - Fully-managed].
+====
+
+== Self-managed on-premises
+
+You can install and manage Neo4j on your own computer or on-premises.
+Neo4j is offered as Community Edition, Enterprise Edition, as a standalone server or a cluster, and Infinigraph, the Neo4j's distributed graph architecture, to suit various use cases and requirements.
+For more information on the different self-managed on-premises deployment options and editions, see link:https://neo4j.com/pricing/#graph-database[Neo4j Pricing - Self-managed].
+
+[cols="1s,3,2",options="header"]
+|===
+| Option
+| Use it when
+| Documentation
+
+| Neo4j Desktop
+| You want a local development environment with a graphical interface.
+| link:{neo4j-docs-base-uri}/desktop/current/[Neo4j Desktop]
+
+| Linux
+| You want to run Neo4j on a Linux server.
+| link:{neo4j-docs-base-uri}/operations-manual/current/installation/linux/[Linux installation]
+
+| Windows
+| You want to run Neo4j on a Windows machine.
+| link:{neo4j-docs-base-uri}/operations-manual/current/installation/windows/[Windows installation]
+
+| macOS
+| You want to run Neo4j on a Mac.
+| link:{neo4j-docs-base-uri}/operations-manual/current/installation/osx/[macOS installation]
+|===
+
+[TIP]
+====
+For more information on how to deploy a Neo4j cluster, see link:{neo4j-docs-base-uri}/operations-manual/current/clustering/[Neo4j Clustering]. +
+For more information on how to deploy Infinigraph, see link:{neo4j-docs-base-uri}/operations-manual/current/scalability/sharded-property-databases/overview/[Infinigraph documentation].
+====
+
+== Self-managed in the cloud
+
+You can deploy Neo4j on your preferred cloud platform and manage it yourself.
+
+[cols="1s,3,2",options="header"]
+|===
+| Cloud platform
+| Documentation
+| Marketplace
+
+| Amazon Web Services
+a|
+* link:https://github.com/neo4j-partners/neo4j-aws-cloudformation/tree/main/neo4j-ce[Neo4j Community Edition on AWS]
+* link:https://github.com/neo4j-partners/neo4j-aws-cloudformation/tree/main/neo4j-ee[Neo4j Enterprise Edition on AWS]
+* link:https://www.neo4j.com/docs/aura/cloud-providers/[Neo4j Aura on AWS]
+| link:https://aws.amazon.com/marketplace/seller-profile?id=23ec694a-d2af-4641-b4d3-b7201ab2f5f9[AWS Marketplace]
+
+| Google Cloud
+a|
+* link:https://github.com/neo4j-partners/google-cloud-terraform-neo4j[Neo4j Enterprise and Community editions on Google Cloud Platform] 
+* link:https://www.neo4j.com/docs/aura/cloud-providers/[Neo4j Aura on Google Cloud]
+| link:https://console.cloud.google.com/marketplace/browse?filter=partner:Neo4j&organizationId=1061230109173[Neo4j's Google Cloud Marketplace listings]
+
+| Microsoft Azure
+a|
+* link:https://github.com/neo4j-partners/azure-resource-manager-neo4j[Neo4j Enterprise and Community editions on Microsoft Azure] +
+* link:https://www.neo4j.com/docs/aura/cloud-providers/[Neo4j Aura on Azure]
+| link:https://marketplace.microsoft.com/en-us/search/products?search=neo4j&page=1[Neo4j's Azure Marketplace listings]
+|===
+
+== Containerization and orchestration
+
+You can run and manage Neo4j standalone or in a cluster using containerization and orchestration tools like Docker and Kubernetes.
+
+[cols="1s,3,2",options="header"]
+|===
+| Option
+| Use it when
+| Documentation
+
+| Docker
+| You want to run Neo4j from the official Docker image.
+| link:{neo4j-docs-base-uri}/operations-manual/current/docker/[Neo4j in Docker]
+
+| Kubernetes
+| You want to deploy a standalone server or a cluster with the Neo4j Helm charts.
+| link:{neo4j-docs-base-uri}/operations-manual/current/kubernetes/[Neo4j on Kubernetes]
+|===
+
+
+
+== Embedded
+
+For development purposes, Neo4j can also run inside your own application.
+
+[cols="1s,3,2",options="header"]
+|===
+| Option
+| Use it when
+| Documentation
+
+| Embedded database
+| You want to run Neo4j inside a Java application.
+| link:{neo4j-docs-base-uri}/java-reference/current/java-embedded/[Java embedded]
+|===
