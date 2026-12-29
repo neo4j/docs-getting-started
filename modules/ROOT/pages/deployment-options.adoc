@@ -1,4 +1,4 @@
-= Deployment options
+= All deployment options
 :description: An overview of the different deployment options for Neo4j and links to the relevant documentation.
 
 Neo4j can be deployed in different ways, depending on your requirements and infrastructure.
