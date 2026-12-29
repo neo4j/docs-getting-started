@@ -80,13 +80,13 @@ Learn how to get started with Neo4j using Neo4j Desktop.
 xref:get-started-neo4j-desktop.adoc[]
 
 
-=== Other deployment options
+=== All deployment options
 
 [.icon]
 image:ROOT:icon-neo4j.svg[]
 
 [.description]
-Learn about other ways to deploy Neo4j, including on different platforms and environments.
+Learn about different ways to deploy Neo4j, including on cloud and on-premises environments, with links to the relevant documentation.
 
 [.link]
 xref:deployment-options.adoc[]
