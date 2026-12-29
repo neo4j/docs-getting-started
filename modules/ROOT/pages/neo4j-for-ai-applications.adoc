@@ -1,0 +1,217 @@
+[[neo4j-for-ai]]
+= Neo4j for AI applications
+:description: Discover how to use knowledge graphs, GraphRAG, and vector search to build more intelligent, context-aware AI applications.
+
+A large language model (LLM) knows nothing about your private or most recent data, and it can give answers that sound right but are not.
+To answer reliably, an AI application needs to give the model the relevant facts, and how those facts are connected, together with each question.
+
+This page explains how Neo4j does this with knowledge graphs, vector search, and GraphRAG.
+It includes a small example that you can run without an AI provider or an API key.
+
+[[ai-knowledge-graphs]]
+== Knowledge graphs
+
+A _knowledge graph_ is a graph that describes the things you care about, such as people, products, or documents, and how they are related.
+It uses the same nodes, relationships, and properties as any other graph in Neo4j.
+For an introduction to these, see xref:basic-concepts.adoc#graph-model[Neo4j basic concepts -> The property graph model].
+
+A knowledge graph gives an AI application:
+
+* _Context_ -- facts that are connected to each other, not isolated pieces of text.
+* _Accuracy_ -- answers based on your own data.
+* _Explainability_ -- a path through the graph that shows where an answer comes from.
+
+You can create a knowledge graph from structured data, such as tables and CSV files, or from unstructured data, such as PDF files and web pages.
+For unstructured data, the following tools use an LLM to find the nodes and relationships:
+
+[options="header", cols="2,3"]
+|===
+| Tool | Use it when
+
+| link:{neo4j-docs-base-uri}/aura/document-intelligence/introduction/[Document Intelligence]
+| You use Neo4j Aura and want to create a graph from your documents without writing code.
+
+| link:{neo4j-docs-base-uri}/neo4j-graphrag-python/current/user_guide_kg_builder.html[Knowledge Graph Builder] in Neo4j GraphRAG for Python
+| You want to create the graph from your own Python code.
+
+| link:https://neo4j.com/labs/genai-ecosystem/llm-graph-builder/[LLM Knowledge Graph Builder]
+| You want to experiment with an application from Neo4j Labs.
+|===
+
+[[ai-vector-search]]
+== Vector search
+
+A _vector embedding_ is a list of numbers that represents the meaning of a piece of data, such as a text or an image.
+Data with a similar meaning has similar embeddings.
+_Vector search_ uses this to find data that is close in meaning to a question, even when they have no words in common.
+
+In Neo4j, you store embeddings as properties of nodes or relationships, create a _vector index_ on them, and query the index with the Cypher `SEARCH` clause.
+
+[[ai-before-you-begin]]
+=== Before you begin
+
+You need a running Neo4j instance, version 2026.01 or later, or an Aura instance.
+If you do not have one, follow one of the quick start guides in xref:basic-concepts.adoc#next-steps[Neo4j basic concepts -> Next steps].
+
+[[ai-create-data]]
+=== Create the data
+
+The following query extends the movie graph from xref:basic-concepts.adoc[Neo4j basic concepts] with a few more movies.
+You can run it whether or not you have created that graph.
+
+In a real application, an embedding model creates the embeddings, and they usually have hundreds or thousands of dimensions.
+This example uses three made-up numbers for each movie, which say how much its plot is about _survival_, _space_, and _life in society_.
+
+[source, cypher]
+----
+MERGE (tom:Person {name: 'Tom Hanks'})
+MERGE (jodie:Person {name: 'Jodie Foster'})
+MERGE (robert:Person {name: 'Robert Zemeckis'})
+MERGE (ron:Person {name: 'Ron Howard'})
+
+MERGE (forrest:Movie {title: 'Forrest Gump'})
+SET forrest.plot = 'A kind-hearted man lives through decades of American history.',
+    forrest.embedding = [0.1, 0.1, 0.9]
+
+MERGE (castAway:Movie {title: 'Cast Away'})
+SET castAway.plot = 'A man stranded on a desert island struggles to stay alive.',
+    castAway.embedding = [0.9, 0.1, 0.3]
+
+MERGE (apollo:Movie {title: 'Apollo 13'})
+SET apollo.plot = 'Three astronauts fight to get their damaged spacecraft back to Earth.',
+    apollo.embedding = [0.8, 0.9, 0.1]
+
+MERGE (contact:Movie {title: 'Contact'})
+SET contact.plot = 'A scientist receives a message from deep space.',
+    contact.embedding = [0.1, 0.9, 0.3]
+
+MERGE (tom)-[:ACTED_IN]->(forrest)
+MERGE (tom)-[:ACTED_IN]->(castAway)
+MERGE (tom)-[:ACTED_IN]->(apollo)
+MERGE (jodie)-[:ACTED_IN]->(contact)
+
+MERGE (robert)-[:DIRECTED]->(forrest)
+MERGE (robert)-[:DIRECTED]->(castAway)
+MERGE (robert)-[:DIRECTED]->(contact)
+MERGE (ron)-[:DIRECTED]->(apollo)
+----
+
+[[ai-create-index]]
+=== Create a vector index
+
+Create a vector index on the `embedding` property of the movies:
+
+[source, cypher]
+----
+CREATE VECTOR INDEX moviePlots IF NOT EXISTS
+FOR (m:Movie) ON m.embedding
+OPTIONS {
+  indexConfig: {
+    `vector.dimensions`: 3,
+    `vector.similarity_function`: 'cosine'
+  }
+}
+----
+
+[[ai-search]]
+=== Search by meaning
+
+Suppose a user asks for a story about survival.
+An embedding model would turn this question into an embedding.
+In this example, the embedding is `[1, 0, 0]`: all about survival, and nothing about space or life in society.
+
+The following query finds the two movies with the most similar plots:
+
+[source, cypher]
+----
+CYPHER 25
+MATCH (movie:Movie)
+  SEARCH movie IN (
+    VECTOR INDEX moviePlots
+    FOR [1, 0, 0]
+    LIMIT 2
+  ) SCORE AS similarity
+RETURN movie.title AS title, round(similarity, 2) AS score
+----
+
+.Result
+[role="queryresult",options="header",cols="2*<m"]
+|===
+| title | score
+| 'Cast Away' | 0.97
+| 'Apollo 13' | 0.83
+|===
+
+Neither plot contains the word _survival_.
+
+[[ai-graphrag]]
+== GraphRAG
+
+_Retrieval-augmented generation_ (RAG) means retrieving relevant data and passing it to an LLM together with the question.
+_GraphRAG_ is RAG that retrieves the data from a knowledge graph.
+
+Vector search finds where to start.
+The graph then supplies the facts that are connected to the results, including facts that are not similar to the question and that a vector search alone would miss.
+
+The following query runs the same search, and then follows the relationships from each movie that it finds:
+
+[source, cypher]
+----
+CYPHER 25
+MATCH (movie:Movie)
+  SEARCH movie IN (
+    VECTOR INDEX moviePlots
+    FOR [1, 0, 0]
+    LIMIT 2
+  ) SCORE AS similarity
+MATCH (director:Person)-[:DIRECTED]->(movie)<-[:ACTED_IN]-(actor:Person)
+OPTIONAL MATCH (director)-[:DIRECTED]->(other:Movie)
+  WHERE other <> movie
+RETURN movie.title AS title,
+       movie.plot AS plot,
+       collect(DISTINCT actor.name) AS actors,
+       director.name AS director,
+       collect(DISTINCT other.title) AS alsoDirected,
+       round(similarity, 2) AS score
+ORDER BY score DESC
+----
+
+.Result
+[role="queryresult",options="header",cols="6*<m"]
+|===
+| title | plot | actors | director | alsoDirected | score
+| 'Cast Away' | 'A man stranded on a desert island struggles to stay alive.' | ['Tom Hanks'] | 'Robert Zemeckis' | ['Forrest Gump', 'Contact'] | 0.97
+| 'Apollo 13' | 'Three astronauts fight to get their damaged spacecraft back to Earth.' | ['Tom Hanks'] | 'Ron Howard' | [] | 0.83
+|===
+
+An application sends this result to the LLM as context.
+The model can then answer a question such as "I liked that survival story. What else has its director made?", which the plot of _Cast Away_ alone cannot answer.
+
+The link:{neo4j-docs-base-uri}/neo4j-graphrag-python/current/user_guide_rag.html[Neo4j GraphRAG for Python] package provides this pattern and others as ready-made _retrievers_.
+To create embeddings and generate text directly in Cypher, see the link:{neo4j-docs-base-uri}/genai/plugin/current/[Neo4j GenAI plugin].
+
+[[ai-agents]]
+== Agents and natural language
+
+An _agent_ is an application in which an LLM decides which tools to use to answer a question, for example, a vector search, a prepared Cypher query, or a query that the model writes from the question (_Text2Cypher_).
+
+* link:{neo4j-docs-base-uri}/aura/aura-agent/[Aura Agent] -- Build, test, and deploy GraphRAG agents on your AuraDB data with little or no code.
+* link:{neo4j-docs-base-uri}/mcp/current/[Neo4j MCP server] -- Let AI assistants and agents that support the Model Context Protocol (MCP) read the schema of your database and run Cypher queries.
+
+[[ai-next-steps]]
+== Next steps
+
+[options="header"]
+|===
+| If you want to | Follow
+| Create embeddings with an AI provider | link:{neo4j-docs-base-uri}/genai/tutorials/embeddings-vector-indexes/[Embeddings & Vector Indexes Tutorial]
+| Learn more about vector indexes | link:{neo4j-docs-base-uri}/cypher-manual/current/indexes/search-indexes/vector-indexes/[Cypher Manual -> Vector indexes]
+| Build a GraphRAG application in Python | link:{neo4j-docs-base-uri}/neo4j-graphrag-python/current/[Neo4j GraphRAG for Python]
+| Explore all GenAI tools and integrations | link:{neo4j-docs-base-uri}/genai/[Neo4j GenAI documentation]
+|===
+
+To learn more, see the following:
+
+* link:https://graphacademy.neo4j.com/courses/genai-fundamentals/[Neo4j GraphAcademy -> Neo4j & Generative AI Fundamentals]
+* link:https://graphacademy.neo4j.com/courses/llm-knowledge-graph-construction/[Neo4j GraphAcademy -> Building Knowledge Graphs with LLMs]
+* link:https://neo4j.com/developer/genai-ecosystem/[Developer Guide -> GenAI ecosystem]
