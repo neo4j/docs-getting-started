@@ -5,13 +5,13 @@
 A large language model (LLM) knows nothing about your private or most recent data, and it can give answers that sound right but are not.
 To answer reliably, an AI application needs to give the model the relevant facts, and how those facts are connected, together with each question.
 
-This page explains how Neo4j does this with knowledge graphs, vector search, and GraphRAG.
-It includes a small example that you can run without an AI provider or an API key.
+This page explains what the Neo4j knowledge graphs, vector search, and GraphRAG are, and how they can help you build more intelligent, context-aware AI applications.
+It includes small examples that you can run without an AI provider or an API key.
 
 [[ai-knowledge-graphs]]
 == Knowledge graphs
 
-A _knowledge graph_ is a graph that describes the things you care about, such as people, products, or documents, and how they are related.
+A _knowledge graph_ is a graph that describes the things you care about, such as people, products, or documents, and how they are connected.
 It uses the same nodes, relationships, and properties as any other graph in Neo4j.
 For an introduction to these, see xref:basic-concepts.adoc#graph-model[Neo4j basic concepts -> The property graph model].
 
@@ -32,8 +32,8 @@ For unstructured data, the following tools use an LLM to find the nodes and rela
 | You use Neo4j Aura and want to create a graph from your documents without writing code.
 
 | link:{neo4j-docs-base-uri}/neo4j-graphrag-python/current/user_guide_kg_builder.html[Knowledge Graph Builder] in Neo4j GraphRAG for Python
-| You want to create the graph from your own Python code.
 
+| You want to create the graph from your own Python code.
 | link:https://neo4j.com/labs/genai-ecosystem/llm-graph-builder/[LLM Knowledge Graph Builder]
 | You want to experiment with an application from Neo4j Labs.
 |===
@@ -41,17 +41,21 @@ For unstructured data, the following tools use an LLM to find the nodes and rela
 [[ai-vector-search]]
 == Vector search
 
-A _vector embedding_ is a list of numbers that represents the meaning of a piece of data, such as a text or an image.
+A _vector embedding_ is a list of numbers that represents the meaning of a data object, such as a text, an image, or a document.
+Each word or token in a text is typically represented as a high-dimensional vector where each dimension represents a certain aspect of the word’s meaning.
 Data with a similar meaning has similar embeddings.
+
 _Vector search_ uses this to find data that is close in meaning to a question, even when they have no words in common.
 
 In Neo4j, you store embeddings as properties of nodes or relationships, create a _vector index_ on them, and query the index with the Cypher `SEARCH` clause.
 
+Let's see an example of how to create and query vector embeddings in Neo4j.
+  
 [[ai-before-you-begin]]
 === Before you begin
 
-You need a running Neo4j instance, version 2026.01 or later, or an Aura instance.
-If you do not have one, follow one of the quick start guides in xref:basic-concepts.adoc#next-steps[Neo4j basic concepts -> Next steps].
+You need a running Neo4j server, version 2026.01 or later, or an Aura instance.
+If you do not have one, follow one of the quick start guides.
 
 [[ai-create-data]]
 === Create the data
@@ -206,8 +210,8 @@ An _agent_ is an application in which an LLM decides which tools to use to answe
 | If you want to | Follow
 | Create embeddings with an AI provider | link:{neo4j-docs-base-uri}/genai/tutorials/embeddings-vector-indexes/[Embeddings & Vector Indexes Tutorial]
 | Learn more about vector indexes | link:{neo4j-docs-base-uri}/cypher-manual/current/indexes/search-indexes/vector-indexes/[Cypher Manual -> Vector indexes]
+| Learn more about the vector functions you can use in Cypher | link:{neo4j-docs-base-uri}/cypher-manual/current/functions/vector/[Cypher Manual -> Vector functions]
 | Build a GraphRAG application in Python | link:{neo4j-docs-base-uri}/neo4j-graphrag-python/current/[Neo4j GraphRAG for Python]
-| Explore all GenAI tools and integrations | link:{neo4j-docs-base-uri}/genai/[Neo4j GenAI documentation]
 |===
 
 To learn more, see the following:
