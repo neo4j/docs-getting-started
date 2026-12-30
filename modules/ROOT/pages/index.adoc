@@ -90,3 +90,14 @@ Learn about different ways to deploy Neo4j, including on cloud and on-premises e
 
 [.link]
 xref:deployment-options.adoc[]
+
+=== Neo4j for AI applications
+
+[.icon]
+image:ROOT:icon-genai.svg[]
+
+[.description]
+Discover how to use knowledge graphs, GraphRAG, and vector search to build more intelligent, context-aware AI applications.
+
+[.link]
+xref:neo4j-for-ai-applications.adoc[]
