@@ -94,7 +94,7 @@ xref:deployment-options.adoc[]
 === Neo4j for AI applications
 
 [.icon]
-image:ROOT:icon-graph.svg[]
+image:ROOT:icon-genai.svg[]
 
 [.description]
 Discover how to use knowledge graphs, GraphRAG, and vector search to build more intelligent, context-aware AI applications.
