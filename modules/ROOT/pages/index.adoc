@@ -39,7 +39,7 @@ xref:basic-concepts.adoc[]
 === Get started with Neo4j Aura
 
 [.icon]
-image:ROOT:icon-neo4j.svg[]
+image:ROOT:icon-aura.svg[]
 
 [.description]
 Learn how to get started with Neo4j in Aura and connecting to your first database.
@@ -49,7 +49,7 @@ xref:get-started-neo4j-aura.adoc[]
 
 === Get started with Neo4j on macOS
 [.icon]
-image:ROOT:icon-neo4j.svg[]
+image:ROOT:icon-os.svg[]
 
 [.description]
 Learn how to get started with Neo4j on macOS, including installing and running the database.
@@ -60,7 +60,7 @@ xref:get-started-neo4j-macos.adoc[]
 
 === Get started with Neo4j in Docker
 [.icon]
-image:ROOT:icon-neo4j.svg[]
+image:ROOT:icon-docker.svg[]
 
 [.description]
 Learn how to get started with Neo4j using Docker.
@@ -71,7 +71,7 @@ xref:get-started-neo4j-docker.adoc[]
 === Get started with Neo4j Desktop
 
 [.icon]
-image:ROOT:icon-neo4j.svg[]
+image:ROOT:icon-desktop.svg[]
 
 [.description]
 Learn how to get started with Neo4j using Neo4j Desktop.
@@ -83,7 +83,7 @@ xref:get-started-neo4j-desktop.adoc[]
 === All deployment options
 
 [.icon]
-image:ROOT:icon-neo4j.svg[]
+image:ROOT:deployment-options.svg[]
 
 [.description]
 Learn about different ways to deploy Neo4j, including on cloud and on-premises environments, with links to the relevant documentation.
