@@ -95,4 +95,4 @@ See link:{neo4j-docs-base-uri}/operations-manual/current/scalability/sharded-pro
 It allows you to develop on your own computer, which includes a free Developer license, which provides access to all the features of Neo4j Enterprise Edition for development purposes by an individual person on a single machine.
 For more information, see link:{neo4j-docs-base-uri}/desktop/current/[Neo4j Desktop documentation].
 
-For a detailed comparison, see link:{neo4j-docs-base-uri}/operations-manual/current/introduction/#edition-details[Operations Manual -> Key features per edition].
+For a detailed comparison, see xref:neo4j-feature-matrix.adoc[].

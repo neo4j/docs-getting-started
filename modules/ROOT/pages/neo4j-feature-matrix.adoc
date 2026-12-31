@@ -1,0 +1,392 @@
+= Neo4j features by edition and tier
+:description: Compare the features of the self-managed Neo4j editions and the Neo4j AuraDB tiers.
+
+:check-mark: icon:check[]
+:cross-mark: icon:times[]
+
+Neo4j is available as self-managed software, which you install and operate yourself, and as Neo4j AuraDB, a fully managed cloud service.
+This page compares the features of each edition and tier.
+For prices, see the link:https://neo4j.com/pricing/[Neo4j pricing page].
+
+[cols="2,3,1",options="header"]
+|===
+| Offering | Deployment | Abbreviation
+
+| Community Edition | Self-managed, licensed under link:https://www.gnu.org/licenses/quick-guide-gplv3.html[GPLv3] | CE
+| Enterprise Edition | Self-managed, evaluation and commercial licenses | EE
+| Enterprise Edition with Infinigraph | Self-managed, separate subscription | Infinigraph
+| AuraDB Free | Fully managed | Free
+| AuraDB Professional | Fully managed | Pro
+| AuraDB Business Critical | Fully managed | BC
+| AuraDB Virtual Dedicated Cloud | Fully managed, dedicated environment | VDC
+|===
+
+
+== Service and scale
+
+[cols="3,1,1,2,1,1,1,1",options="header"]
+|===
+| Feature | CE | EE | Infinigraph | Free | Pro | BC | VDC
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/database-internals/store-formats/#block-format-limits[Graph size]
+| 34 billion nodes and 34 billion relationships
+| 281 trillion nodes, no relationship limit
+| Sharded scale-out
+| 200k nodes and 400k relationships
+| Hundreds of millions of nodes and relationships
+| Billions of nodes and relationships
+| Billions of nodes and relationships
+
+| link:{neo4j-docs-base-uri}/aura/quotas-and-limits/[Maximum memory]
+| Your hardware
+| Your hardware
+| Your hardware
+| Limited
+| 128 GB
+| 2 TB (1,952 GB on Google Cloud, 512 GB on Azure)
+| 2 TB (1,952 GB on Google Cloud, 512 GB on Azure)
+
+| link:{neo4j-docs-base-uri}/aura/quotas-and-limits/[Maximum storage]
+| Your hardware
+| Your hardware
+| Your hardware
+| 1 GB
+| 2 TB
+| 5 TB
+| 5 TB
+
+| link:https://neo4j.com/legal-terms/neo4j-sla/[Uptime SLA]
+| _n/a_
+| _n/a_
+| _n/a_
+| {cross-mark}
+| {cross-mark}
+| 99.95%
+| 99.95%
+
+| link:{neo4j-docs-base-uri}/aura/quotas-and-limits/[Availability zones]
+| _n/a_ | _n/a_ | _n/a_ | Single | Single | Multiple | Multiple
+
+| link:{neo4j-docs-base-uri}/aura/managing-instances/instance-actions/[Pause and resume]
+| _n/a_ | _n/a_ | _n/a_ | Automatic after 72 hours of inactivity | {check-mark} footnote:pauseresume[Aura automatically resumes an instance that has been paused for 30 days.] | {check-mark} | {check-mark}
+
+| Automated rolling updates
+| _n/a_ | _n/a_ | _n/a_ | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/aura/support-integration/[Support]
+| Community
+| Commercial
+| Commercial
+| Community
+| Best effort
+| 24x7, one-hour response
+| 24x7, one-hour response
+|===
+
+== Database and Cypher
+
+// Confirm with product: AuraDB values for native storage, query optimizer, caching, space reuse, running queries, Browser, native API, and store copy are inferred.
+
+// Confirm with product: pipelined runtime on Free and 1 GB instances (Aura service code), parallel runtime on Pro (pricing page disagrees).
+[cols="3,1,1,2,1,1,1,1",options="header"]
+|===
+| Feature | CE | EE | Infinigraph | Free | Pro | BC | VDC
+
+| link:{neo4j-docs-base-uri}/cypher-manual/current/queries/basic/[Property graph model]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| Native graph processing & storage
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/database-internals/store-formats/#standard-format[Standard] and link:{neo4j-docs-base-uri}/operations-manual/current/database-internals/store-formats/#aligned-format[Aligned] store format (link:{neo4j-docs-base-uri}/operations-manual/current/database-internals/store-formats/#aligned-limits[34 Billion Nodes & Relationships]) label:deprecated[Standard is deprecated in 5.23]
+| {check-mark} | {check-mark} | {check-mark} | _n/a_ | _n/a_ | _n/a_ | _n/a_
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/database-internals/store-formats/#high-limit-format[High_limit] (link:{neo4j-docs-base-uri}/operations-manual/current/database-internals/store-formats/#high-format-limits[1 Quadrillion Nodes & Relationships]) label:deprecated[Deprecated in 5.23]
+| {cross-mark} | {check-mark} | {check-mark} | _n/a_ | _n/a_ | _n/a_ | _n/a_
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/database-internals/store-formats/#block-format[Block format]
+| {check-mark} footnote:blockce[In Community Edition, block format is the default for new databases from Neo4j 2026.11.]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/database-internals/[ACID-compliant transactions]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/cypher-manual/current/introduction/cypher-overview/[Cypher graph query language]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/cypher-manual/current/indexes/[Fast writes via native label indexes]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/cypher-manual/current/indexes/search-performance-indexes/using-indexes/#composite-indexes[Composite indexes]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/cypher-manual/current/indexes/semantic-indexes/full-text-indexes/[Full-text node & relationship indexes]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/cypher-manual/current/indexes/semantic-indexes/vector-indexes/[Vector indexes]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/cypher-manual/current/values-and-types/vector/[`VECTOR` property type] label:new[Introduced in 2025.10]
+| {check-mark} footnote:vectorce[In Community Edition, from Neo4j 2026.11.]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/aura/managing-instances/vector-optimization/[Vector optimization]
+| _n/a_ | _n/a_ | _n/a_ | {cross-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/cypher-manual/current/schema/constraints/create-constraints/#create-property-uniqueness-constraints[Property uniqueness constraints]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/cypher-manual/current/schema/constraints/create-constraints/#create-property-existence-constraints[Property existence constraints]
+| {cross-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/cypher-manual/current/schema/constraints/create-constraints/#create-property-type-constraints[Property type constraints]
+| {cross-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/cypher-manual/current/schema/constraints/create-constraints/#create-key-constraints[Node and relationship key constraints]
+| {cross-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/cypher-manual/current/schema/graph-types/[Graph types] label:new[Introduced in 2026.02] footnote:graphtypesga[Generally available from 2026.06.]
+| {cross-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/cypher-manual/current/planning-and-tuning/runtimes/concepts/#runtimes-slotted-runtime[Slotted Cypher runtime]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/cypher-manual/current/planning-and-tuning/runtimes/concepts/#runtimes-pipelined-runtime[Pipelined Cypher runtime]
+| {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {check-mark} footnote:smallpro[Instances with 1 GB of memory use the slotted runtime.] | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/cypher-manual/current/planning-and-tuning/runtimes/concepts/#runtimes-parallel-runtime[Parallel Cypher runtime]
+| {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/cypher-manual/current/planning-and-tuning/query-tuning/[Cost-based query optimizer]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/performance/disks-ram-and-other-tips/#performance-storage[High-performance caching]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/configuration/configuration-settings/#config_db.memory.pagecache.warmup.enable[Page cache warm-up]
+| {cross-mark} | {check-mark} | {check-mark} | _n/a_ | _n/a_ | _n/a_ | _n/a_
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/performance/space-reuse/[Auto-reuse of space]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+|===
+
+== Scale and availability
+
+[cols="3,1,1,2,1,1,1,1",options="header"]
+|===
+| Feature | CE | EE | Infinigraph | Free | Pro | BC | VDC
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/database-administration/[Multiple databases (beyond the `system` and default databases)]
+| {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | Up to 100 | Up to 250
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/clustering/[Autonomous clustering]
+| {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/clustering/setup/routing/[Routing and load balancing]
+| {cross-mark} | {check-mark} | {check-mark} | _n/a_ | _n/a_ | _n/a_ | _n/a_
+
+| link:{neo4j-docs-base-uri}/aura/managing-instances/secondaries/[Read secondaries]
+| {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | Up to 15 | Up to 15
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/scalability/composite-databases/concepts/[Composite databases]
+| {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | {cross-mark} | {cross-mark}
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/scalability/sharded-property-databases/overview/[Sharded property databases] label:new[Introduced in 2025.12]
+| {cross-mark} | {cross-mark} | {check-mark} | {cross-mark} | {cross-mark} | {cross-mark} | {cross-mark}
+
+| link:{neo4j-docs-base-uri}/cdc/current/[Change Data Capture (CDC)]
+| {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | {check-mark} | {check-mark}
+|===
+
+== Backup and data loading
+
+[cols="3,1,1,2,1,1,1,1",options="header"]
+|===
+| Feature | CE | EE | Infinigraph | Free | Pro | BC | VDC
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/backup-restore/offline-backup/[Offline backup] (dump)
+| {check-mark} | {check-mark} | {check-mark} | _n/a_ | _n/a_ | _n/a_ | _n/a_
+
+| Online link:{neo4j-docs-base-uri}/operations-manual/current/backup-restore/online-backup/[backup] and link:{neo4j-docs-base-uri}/operations-manual/current/backup-restore/restore-backup/[restore]
+| {cross-mark} | {check-mark} | {check-mark} | On demand, one kept | Daily, kept 7 days | Hourly, kept 30 days | Hourly, kept 60 days footnote:vdcbackup[On-demand backups are kept for 90 days.]
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/import/full-import/[Offline full import]
+| {check-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | {cross-mark} | {cross-mark}
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/import/incremental-import/[Incremental import]
+| {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | {cross-mark} | {cross-mark}
+
+| link:{neo4j-docs-base-uri}/data-importer/current/[Data Importer]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/backup-restore/copy-database/[Store copy]
+| {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | {cross-mark} | {cross-mark}
+|===
+
+== Security
+
+[cols="3,1,1,2,1,1,1,1",options="header"]
+|===
+| Feature | CE | EE | Infinigraph | Free | Pro | BC | VDC
+
+| link:{neo4j-docs-base-uri}/aura/security/encryption/[Encryption at rest and in transit]
+| You configure it
+| You configure it
+| You configure it
+| {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/clustering/setup/encryption/[Intra-cluster encryption]
+| {cross-mark} | {check-mark} | {check-mark} | _n/a_ | _n/a_ | _n/a_ | _n/a_
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/monitoring/logging/#security-events-logging[Security event logging] footnote:seclog[For AuraDB, see _Query and security log forwarding_.]
+| {cross-mark} | {check-mark} | {check-mark} | _n/a_ | _n/a_ | _n/a_ | _n/a_
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/configuration/configuration-settings/#config_dbms.security.auth_max_failed_attempts[Brute-force protection] (account lockout after failed logins)
+| {check-mark} | {check-mark} | {check-mark} | _n/a_ | _n/a_ | _n/a_ | _n/a_
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/authentication-authorization/manage-privileges/[Role-based access control]
+| {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/authentication-authorization/property-based-access-control/[Property-based access control]
+| {cross-mark} | {check-mark}
+| `READ` only footnote:pbac[From Neo4j 2026.07. `MATCH` and `TRAVERSE` privileges are not supported.]
+| {cross-mark} | {cross-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/tutorial/access-control/#auth-access-control-using-privileges[Sub-graph access control]
+| {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/authentication-authorization/attribute-based-access-control/[Attribute-based access control] label:new[Introduced in 2026.03]
+| {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/authentication-authorization/sso-integration/[Single sign-on]
+| {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/authentication-authorization/ldap-integration/[LDAP and Active Directory integration]
+| {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | {cross-mark} | {cross-mark}
+
+| link:{neo4j-docs-base-uri}/kerberos-add-on/current/[Kerberos security option]
+| {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | {cross-mark} | {cross-mark}
+
+| link:{neo4j-docs-base-uri}/aura/security/mfa/[Multi-factor authentication for the console]
+| _n/a_ | _n/a_ | _n/a_ | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/aura/security/ip-filtering/[IP filtering]
+| _n/a_ | _n/a_ | _n/a_ | {cross-mark} | {cross-mark} | Up to 20 ranges | Up to 100 ranges
+
+| link:{neo4j-docs-base-uri}/aura/security/private-endpoints/[Private endpoints]
+| _n/a_ | _n/a_ | _n/a_ | {cross-mark} | {cross-mark} | AWS only | {check-mark}
+
+| link:{neo4j-docs-base-uri}/aura/security/customer-managed-keys/[Customer-managed keys]
+| _n/a_ | _n/a_ | _n/a_ | {cross-mark} | {cross-mark} | {cross-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/aura/logging/log-forwarding/[Query and security log forwarding]
+| _n/a_ | _n/a_ | _n/a_ | {cross-mark} | {cross-mark} | {check-mark} | {check-mark}
+
+// | link:https://trust.neo4j.com[Industry standard compliance]
+// | _n/a_ | _n/a_ | _n/a_ | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+|===
+
+[[monitoring-and-management]]
+== link:{neo4j-docs-base-uri}/operations-manual/current/monitoring/[Monitoring and management]
+
+[cols="3,1,1,2,1,1,1,1",options="header"]
+|===
+| Feature | CE | EE | Infinigraph | Free | Pro | BC | VDC
+
+| link:{neo4j-docs-base-uri}/aura/visual-tour/[Aura console]
+| With registered deployments | With registered deployments | With registered deployments | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/aura/api/overview/[Aura API]
+| _n/a_ | _n/a_ | _n/a_ | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/aura/logging/activity-feed/[Activity feed]
+| _n/a_ | _n/a_ | _n/a_ | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/aura/metrics/view-metrics/[Metrics in the console]
+| _n/a_ | _n/a_ | _n/a_ | {cross-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/monitoring/query-management/[Showing and terminating running queries]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/monitoring/metrics/expose/[Endpoints and metrics for monitoring] footnote:aurametrics[For AuraDB, see link:{neo4j-docs-base-uri}/aura/metrics/metrics-integration/introduction/[Metrics integration].]
+| {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/aura/logging/query-log-analyzer/[Query log analyzer]
+| {cross-mark} | With Fleet Manager | With Fleet Manager | {cross-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/aura/fleet-management/overview/[Fleet Manager] label:new[Introduced in 2025.08]
+| Best effort | {check-mark} | {check-mark} | _n/a_ | _n/a_ | _n/a_ | _n/a_
+
+| link:{neo4j-docs-base-uri}/ops-manager/current/[Neo4j Operations Manager]
+| {cross-mark} | {check-mark} | {check-mark} | _n/a_ | _n/a_ | _n/a_ | _n/a_
+|===
+
+== Tools, AI, and analytics
+
+[cols="3,1,1,2,1,1,1,1",options="header"]
+|===
+| Feature | CE | EE | Infinigraph | Free | Pro | BC | VDC
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/cypher-shell/[Cypher Shell]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/browser/visual-tour/#_cypher_editor[Neo4j Browser with syntax highlighting]
+| {check-mark} | {check-mark} | {check-mark} | Query in the Aura console | Query in the Aura console | Query in the Aura console | Query in the Aura console
+
+| link:{neo4j-docs-base-uri}/desktop/current/[Neo4j Desktop]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/bolt/current/bolt/[Bolt Protocol]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/query-api/current/[Query API]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| Language drivers for link:{neo4j-docs-base-uri}/dotnet-manual/current/[.NET], link:{neo4j-docs-base-uri}/go-manual/current/[Go], link:{neo4j-docs-base-uri}/java-manual/current/[Java], link:{neo4j-docs-base-uri}/javascript-manual/current/[JavaScript], and link:{neo4j-docs-base-uri}/python-manual/current/[Python] footnote:sepinstall[Must be downloaded and installed separately.]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/java-manual/current/reactive/[Reactive drivers]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/java-manual/current/related-projects/[Spring Boot starter]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| High-performance native API
+| {check-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | {cross-mark} | {cross-mark}
+
+| APOC 450+ link:{neo4j-docs-base-uri}/apoc/current/[Core Procedures and Functions]
+| {check-mark} | {check-mark} | {check-mark} | Subset | Subset | Subset | Subset
+
+| link:{neo4j-docs-base-uri}/graphql/current/[GraphQL Library]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| Gen AI integration via link:{neo4j-docs-base-uri}/genai/plugin/current/[Neo4j GenAI plugin]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| Support for link:{neo4j-docs-base-uri}/bloom-user-guide/current/[Neo4j Bloom] label:deprecated[Standalone deprecated from 1 January 2027] footnote:bloomdep[From 1 January 2027, new Bloom features appear only in the Studio tools in the Aura console, Neo4j Enterprise Studio, and Neo4j Desktop. Standalone versions are supported through the end of existing contracts. See link:{neo4j-docs-base-uri}/bloom-user-guide/current/deprecation/[Deprecation of Bloom standalone versions].]
+| Through the Aura console | {check-mark} | {check-mark} | Basic | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/enterprise-studio/current/[Neo4j Enterprise Studio]
+| {cross-mark} | With a license key footnote:studio[Requires Neo4j Enterprise Edition 5.26 LTS, or 2025.01 or later. Production use requires a license key.] | With a license key footnote:studio[] | _n/a_ | _n/a_ | _n/a_ | _n/a_
+
+| link:{neo4j-docs-base-uri}/aura/dashboards/[Dashboards]
+| Through the Aura console | Through the Aura console or Enterprise Studio | Through the Aura console or Enterprise Studio | 3 | 25 | Unlimited | Unlimited
+
+| link:{neo4j-docs-base-uri}/aura/aura-agent/[Aura Agent]
+| _n/a_ | _n/a_ | _n/a_ | {check-mark} | {check-mark} | {check-mark} | {cross-mark}
+
+| Support for link:{neo4j-docs-base-uri}/graph-data-science/current/introduction/#introduction-editions[Neo4j Graph Data Science Community Edition] footnote:sepinstall[] footnote:gdsce[GDS Community Edition includes all algorithms and the link:{neo4j-docs-base-uri}/graph-data-science/current/algorithms/pregel-api/[Pregel API], but it is limited to 4 CPU cores and three models in the model catalog, and some catalog operations are not available. Model persistence and publishing, and the optimized graph implementation, require the Enterprise Edition.]
+| {check-mark} | {check-mark} | {check-mark} 4+| _n/a_
+
+| Support for link:{neo4j-docs-base-uri}/graph-data-science/current/installation/installation-enterprise-edition/[Neo4j Graph Data Science Enterprise Edition] footnote:sepinstall[]
+| {cross-mark} | {check-mark} footnote:gdslicense[Requires a license key. Infinigraph includes one.] | {check-mark} footnote:gdslicense[] 4+| AuraDS footnote:aurads[AuraDS is a separate, fully managed product, not part of an AuraDB tier. AuraDB Professional instances with 4 GB of memory or more can also use GDS through the link:{neo4j-docs-base-uri}/aura/graph-analytics/alternative-deployments/#aura-gds-plugin[Graph Analytics plugin].]
+
+| link:{neo4j-docs-base-uri}/aura/graph-analytics/[Aura Graph Analytics], maximum session memory
+| {cross-mark} | {cross-mark} | {cross-mark} | 2 GB | 128 GB | 128 GB | 512 GB
+
+| link:{neo4j-docs-base-uri}/aura/graph-analytics/[Aura Graph Analytics], maximum concurrent sessions
+| {cross-mark} | {cross-mark} | {cross-mark} | 1 | 100 | 100 | 100
+
+| link:{neo4j-docs-base-uri}/aura/graph-analytics/[Aura Graph Analytics], maximum session duration
+| {cross-mark} | {cross-mark} | {cross-mark} | 4 hours | 7 days | 7 days | 7 days
+|===
