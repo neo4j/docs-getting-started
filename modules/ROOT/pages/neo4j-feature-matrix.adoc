@@ -64,6 +64,15 @@ For prices, see the link:https://neo4j.com/pricing/[Neo4j pricing page].
 | 99.95%
 | 99.95%
 
+| link:{neo4j-docs-base-uri}/aura/quotas-and-limits/[Availability zones]
+| _n/a_ | _n/a_ | _n/a_ | Single | Single | Multiple | Multiple
+
+| link:{neo4j-docs-base-uri}/aura/managing-instances/instance-actions/[Pause and resume]
+| _n/a_ | _n/a_ | _n/a_ | Automatic after 72 hours of inactivity | {check-mark} footnote:pauseresume[Aura automatically resumes an instance that has been paused for 30 days.] | {check-mark} | {check-mark}
+
+| Automated rolling updates
+| _n/a_ | _n/a_ | _n/a_ | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
 | link:{neo4j-docs-base-uri}/aura/support-integration/[Support]
 | Community
 | Commercial
@@ -154,6 +163,9 @@ For prices, see the link:https://neo4j.com/pricing/[Neo4j pricing page].
 | link:{neo4j-docs-base-uri}/operations-manual/current/performance/disks-ram-and-other-tips/#performance-storage[High-performance caching]
 | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
 
+| link:{neo4j-docs-base-uri}/operations-manual/current/configuration/configuration-settings/#config_db.memory.pagecache.warmup.enable[Page cache warm-up]
+| {cross-mark} | {check-mark} | {check-mark} | _n/a_ | _n/a_ | _n/a_ | _n/a_
+
 | link:{neo4j-docs-base-uri}/operations-manual/current/performance/space-reuse/[Auto-reuse of space]
 | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
 |===
@@ -169,6 +181,9 @@ For prices, see the link:https://neo4j.com/pricing/[Neo4j pricing page].
 
 | link:{neo4j-docs-base-uri}/operations-manual/current/clustering/[Autonomous clustering]
 | {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/clustering/setup/routing/[Routing and load balancing]
+| {cross-mark} | {check-mark} | {check-mark} | _n/a_ | _n/a_ | _n/a_ | _n/a_
 
 | link:{neo4j-docs-base-uri}/aura/managing-instances/secondaries/[Read secondaries]
 | {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | Up to 15 | Up to 15
@@ -220,6 +235,15 @@ For prices, see the link:https://neo4j.com/pricing/[Neo4j pricing page].
 | You configure it
 | {check-mark} | {check-mark} | {check-mark} | {check-mark}
 
+| link:{neo4j-docs-base-uri}/operations-manual/current/clustering/setup/encryption/[Intra-cluster encryption]
+| {cross-mark} | {check-mark} | {check-mark} | _n/a_ | _n/a_ | _n/a_ | _n/a_
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/monitoring/logging/#security-events-logging[Security event logging] footnote:seclog[For AuraDB, see _Query and security log forwarding_.]
+| {cross-mark} | {check-mark} | {check-mark} | _n/a_ | _n/a_ | _n/a_ | _n/a_
+
+| link:{neo4j-docs-base-uri}/operations-manual/current/configuration/configuration-settings/#config_dbms.security.auth_max_failed_attempts[Brute-force protection] (account lockout after failed logins)
+| {check-mark} | {check-mark} | {check-mark} | _n/a_ | _n/a_ | _n/a_ | _n/a_
+
 | link:{neo4j-docs-base-uri}/operations-manual/current/authentication-authorization/manage-privileges/[Role-based access control]
 | {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | {check-mark} | {check-mark}
 
@@ -257,6 +281,9 @@ For prices, see the link:https://neo4j.com/pricing/[Neo4j pricing page].
 
 | link:{neo4j-docs-base-uri}/aura/logging/log-forwarding/[Query and security log forwarding]
 | _n/a_ | _n/a_ | _n/a_ | {cross-mark} | {cross-mark} | {check-mark} | {check-mark}
+
+// | link:https://trust.neo4j.com[Industry standard compliance]
+// | _n/a_ | _n/a_ | _n/a_ | {check-mark} | {check-mark} | {check-mark} | {check-mark}
 |===
 
 [[monitoring-and-management]]
@@ -266,13 +293,22 @@ For prices, see the link:https://neo4j.com/pricing/[Neo4j pricing page].
 |===
 | Feature | CE | EE | Infinigraph | Free | Pro | BC | VDC
 
+| link:{neo4j-docs-base-uri}/aura/visual-tour/[Aura console]
+| With registered deployments | With registered deployments | With registered deployments | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/aura/api/overview/[Aura API]
+| _n/a_ | _n/a_ | _n/a_ | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/aura/logging/activity-feed/[Activity feed]
+| _n/a_ | _n/a_ | _n/a_ | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
 | link:{neo4j-docs-base-uri}/aura/metrics/view-metrics/[Metrics in the console]
 | _n/a_ | _n/a_ | _n/a_ | {cross-mark} | {check-mark} | {check-mark} | {check-mark}
 
 | link:{neo4j-docs-base-uri}/operations-manual/current/monitoring/query-management/[Showing and terminating running queries]
 | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
 
-| link:{neo4j-docs-base-uri}/operations-manual/current/monitoring/metrics/expose/#_prometheus[Endpoints and metrics for monitoring via Prometheus] footnote:aurametrics[For AuraDB, see link:{neo4j-docs-base-uri}/aura/metrics/metrics-integration/introduction/[Metrics integration].]
+| link:{neo4j-docs-base-uri}/operations-manual/current/monitoring/metrics/expose/[Endpoints and metrics for monitoring] footnote:aurametrics[For AuraDB, see link:{neo4j-docs-base-uri}/aura/metrics/metrics-integration/introduction/[Metrics integration].]
 | {cross-mark} | {check-mark} | {check-mark} | {cross-mark} | {cross-mark} | {check-mark} | {check-mark}
 
 | link:{neo4j-docs-base-uri}/aura/logging/query-log-analyzer/[Query log analyzer]
@@ -297,10 +333,22 @@ For prices, see the link:https://neo4j.com/pricing/[Neo4j pricing page].
 | link:{neo4j-docs-base-uri}/browser/visual-tour/#_cypher_editor[Neo4j Browser with syntax highlighting]
 | {check-mark} | {check-mark} | {check-mark} | Query in the Aura console | Query in the Aura console | Query in the Aura console | Query in the Aura console
 
+| link:{neo4j-docs-base-uri}/desktop/current/[Neo4j Desktop]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
 | link:{neo4j-docs-base-uri}/bolt/current/bolt/[Bolt Protocol]
 | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
 
+| link:{neo4j-docs-base-uri}/query-api/current/[Query API]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
 | Language drivers for link:{neo4j-docs-base-uri}/dotnet-manual/current/[.NET], link:{neo4j-docs-base-uri}/go-manual/current/[Go], link:{neo4j-docs-base-uri}/java-manual/current/[Java], link:{neo4j-docs-base-uri}/javascript-manual/current/[JavaScript], and link:{neo4j-docs-base-uri}/python-manual/current/[Python] footnote:sepinstall[Must be downloaded and installed separately.]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/java-manual/current/reactive/[Reactive drivers]
+| {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
+
+| link:{neo4j-docs-base-uri}/java-manual/current/related-projects/[Spring Boot starter]
 | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark} | {check-mark}
 
 | High-performance native API
@@ -327,12 +375,18 @@ For prices, see the link:https://neo4j.com/pricing/[Neo4j pricing page].
 | link:{neo4j-docs-base-uri}/aura/aura-agent/[Aura Agent]
 | _n/a_ | _n/a_ | _n/a_ | {check-mark} | {check-mark} | {check-mark} | {cross-mark}
 
-| Support for link:{neo4j-docs-base-uri}/graph-data-science/current/introduction/#introduction-editions[Neo4j Graph Data Science Community Edition] footnote:sepinstall[]
+| Support for link:{neo4j-docs-base-uri}/graph-data-science/current/introduction/#introduction-editions[Neo4j Graph Data Science Community Edition] footnote:sepinstall[] footnote:gdsce[GDS Community Edition includes all algorithms and the link:{neo4j-docs-base-uri}/graph-data-science/current/algorithms/pregel-api/[Pregel API], but it is limited to 4 CPU cores and three models in the model catalog, and some catalog operations are not available. Model persistence and publishing, and the optimized graph implementation, require the Enterprise Edition.]
 | {check-mark} | {check-mark} | {check-mark} 4+| _n/a_
 
 | Support for link:{neo4j-docs-base-uri}/graph-data-science/current/installation/installation-enterprise-edition/[Neo4j Graph Data Science Enterprise Edition] footnote:sepinstall[]
-| {cross-mark} | {check-mark} footnote:gdslicense[Requires a license key. Infinigraph includes one.] | {check-mark} footnote:gdslicense[] 4+| AuraDS footnote:aurads[link:{neo4j-docs-base-uri}/aura/graph-analytics/alternative-deployments/#aura-ds[AuraDS] is a separate, fully managed product, not part of an AuraDB tier. AuraDB Professional instances with 4 GB of memory or more can also use GDS through the link:{neo4j-docs-base-uri}/aura/graph-analytics/alternative-deployments/#aura-gds-plugin[Graph Analytics plugin].]
+| {cross-mark} | {check-mark} footnote:gdslicense[Requires a license key. Infinigraph includes one.] | {check-mark} footnote:gdslicense[] 4+| AuraDS footnote:aurads[AuraDS is a separate, fully managed product, not part of an AuraDB tier. AuraDB Professional instances with 4 GB of memory or more can also use GDS through the link:{neo4j-docs-base-uri}/aura/graph-analytics/alternative-deployments/#aura-gds-plugin[Graph Analytics plugin].]
 
 | link:{neo4j-docs-base-uri}/aura/graph-analytics/[Aura Graph Analytics], maximum session memory
 | {cross-mark} | {cross-mark} | {cross-mark} | 2 GB | 128 GB | 128 GB | 512 GB
+
+| link:{neo4j-docs-base-uri}/aura/graph-analytics/[Aura Graph Analytics], maximum concurrent sessions
+| {cross-mark} | {cross-mark} | {cross-mark} | 1 | 100 | 100 | 100
+
+| link:{neo4j-docs-base-uri}/aura/graph-analytics/[Aura Graph Analytics], maximum session duration
+| {cross-mark} | {cross-mark} | {cross-mark} | 4 hours | 7 days | 7 days | 7 days
 |===
