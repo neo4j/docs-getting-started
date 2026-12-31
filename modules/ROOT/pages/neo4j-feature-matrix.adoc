@@ -1,4 +1,4 @@
-= Neo4j editions and AuraDB tiers
+= Neo4j features by edition and tier
 :description: Compare the features of the self-managed Neo4j editions and the Neo4j AuraDB tiers.
 
 :check-mark: icon:check[]
